@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>異世界年代記 - 軽量・マルチAI版</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --card: #181e29;
+    --card-sub: #212938;
+    --border: #2e384d;
+    --gold: #d4a853;
+    --gold-dim: #9e7b36;
+    --text: #e6eaf2;
+    --text-dim: #9aa5b8;
+    --danger: #e05a5a;
+    --ok: #4cc38a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.7;
+    padding: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 1.2rem; color: var(--gold); letter-spacing: 0.05em; }
+  .subtitle { font-size: 0.75rem; color: var(--text-dim); }
+  .badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--card);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active {
+    background: var(--gold);
+    color: #111;
+    border-color: var(--gold);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    border-left: 3px solid var(--gold);
+    padding-left: 8px;
+  }
+  #story-log {
+    max-height: 52vh;
+    overflow-y: auto;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .turn-box {
+    background: var(--card-sub);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .turn-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .turn-text { font-size: 0.95rem; white-space: pre-wrap; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-btn {
+    text-align: left;
+    padding: 12px;
+    background: var(--card-sub);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: border-color 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--gold); }
+  .choice-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .choice-num { color: var(--gold); font-weight: bold; margin-right: 6px; }
+  .status-bar {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 8px;
+    min-height: 1.4em;
+  }
+  .status-bar.error { color: var(--danger); }
+  .status-bar.ok { color: var(--ok); }
+  label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin: 10px 0 4px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  .hint {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+  .btn.danger { border-color: var(--danger); color: var(--danger); }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .stat-item {
+    background: var(--card-sub);
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>異世界年代記</h1>
+    <div class="subtitle">あなたの選択が、世界と世代の歴史になる</div>
+  </div>
+  <div class="badge" id="save-badge">ローカル保存済</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="play">冒険へ</button>
+  <button class="tab-btn" data-tab="hero">主人公設定</button>
+  <button class="tab-btn" data-tab="settings">AI・設定</button>
+</div>
+
+<!-- 冒険パネル -->
+<section id="panel-play" class="panel active">
+  <div class="card">
+    <div id="story-log"></div>
+    <div class="status-bar" id="status-msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>行動を選択</h2>
+    <div class="choices" id="choices-box"></div>
+    <div class="btn-row">
+      <button class="btn" id="btn-retry-last">直前の行動を再試行</button>
+      <button class="btn" id="btn-new-story">最初から物語を始める</button>
+    </div>
+  </div>
+</section>
+
+<!-- 主人公設定パネル -->
+<section id="panel-hero" class="panel">
+  <div class="card">
+    <h2>主人公プロフィール</h2>
+    <label>名前</label>
+    <input type="text" id="hero-name" placeholder="例：アレン">
+    <label>職業・背景</label>
+    <input type="text" id="hero-role" placeholder="例：元薬草師の旅人">
+    <label>初期所持品・特技（簡潔に）</label>
+    <textarea id="hero-items" rows="3" placeholder="例：古びた短剣、回復薬×2、薬草鑑定"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-save-hero">主人公を保存</button>
+    </div>
+  </div>
+</section>
+
+<!-- AI・設定パネル -->
+<section id="panel-settings" class="panel">
+  <div class="card">
+    <h2>AIプロバイダ・フォールバック設定</h2>
+    <div class="hint">Geminiの指定モデルを上から順に試行し、高負荷(503)や失敗時は自動でChatGPTへ切り替えます。</div>
+
+    <label>Gemini APIキー</label>
+    <input type="password" id="gemini-key" placeholder="AIzaSy...">
+
+    <label>Geminiモデル試行順（カンマ区切り）</label>
+    <input type="text" id="gemini-models" value="gemini-3.5-flash-lite, gemini-3.8-flash, gemini-2.5-flash-lite">
+    <div class="hint">軽量モデルを先頭に置くと高速です。</div>
+
+    <label>OpenAI APIキー（フォールバック用・任意）</label>
+    <input type="password" id="openai-key" placeholder="sk-...">
+
+    <label>OpenAIモデル名</label>
+    <input type="text" id="openai-model" value="gpt-4o-mini">
+
+    <label>1リクエストあたりのタイムアウト（秒）</label>
+    <input type="number" id="timeout-sec" value="20" min="5" max="90">
+
+    <div class="btn-row">
+      <button class="btn primary" id="btn-save-settings">設定を保存</button>
+      <button class="btn" id="btn-test-conn">接続テスト</button>
+    </div>
+    <div class="status-bar" id="test-msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>セーブデータ管理</h2>
+    <div class="btn-row">
+      <button class="btn" id="btn-export">JSON書き出し</button>
+      <button class="btn" id="btn-import">JSON読み込み</button>
+      <button class="btn danger" id="btn-reset">全データ初期化</button>
+    </div>
+    <input type="file" id="import-file" accept=".json" style="display:none">
+  </div>
+</section>
+
+<footer>異世界年代記 Lite · Multi-AI Fallback (Gemini → OpenAI) · LocalStorage</footer>
+
+<script>
+(() => {
+  const STORAGE_KEY = "isekai_chronicle_lite_v1";
+
+  const DEFAULT_STATE = {
+    settings: {
+      geminiKey: "",
+      geminiModels: "gemini-3.5-flash-lite, gemini-3.8-flash, gemini-2.5-flash-lite",
+      openaiKey: "",
+      openaiModel: "gpt-4o-mini",
+      timeoutSec: 20
+    },
+    hero: {
+      name: "名もなき旅人",
+      role: "駆け出しの冒険者",
+      items: "旅人のマント、古びた短剣、乾パン×2"
+    },
+    turns: [],
+    choices: [
+      "周囲を慎重に観察する",
+      "街道沿いの村へ向かう",
+      "自分の持ち物と能力を確認する",
+      "近くの人に話を聞く"
+    ],
+    lastAction: ""
+  };
+
+  let state = loadState();
+  let isGenerating = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+        hero: { ...DEFAULT_STATE.hero, ...(parsed.hero || {}) }
+      };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const badge = document.getElementById("save-badge");
+    badge.textContent = "保存完了 " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  // タブ切り替え
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // UI反映
+  function renderAll() {
+    // 設定フォーム
+    document.getElementById("gemini-key").value = state.settings.geminiKey;
+    document.getElementById("gemini-models").value = state.settings.geminiModels;
+    document.getElementById("openai-key").value = state.settings.openaiKey;
+    document.getElementById("openai-model").value = state.settings.openaiModel;
+    document.getElementById("timeout-sec").value = state.settings.timeoutSec;
+
+    // 主人公フォーム
+    document.getElementById("hero-name").value = state.hero.name;
+    document.getElementById("hero-role").value = state.hero.role;
+    document.getElementById("hero-items").value = state.hero.items;
+
+    // 物語ログ
+    const logEl = document.getElementById("story-log");
+    logEl.innerHTML = "";
+    if (state.turns.length === 0) {
+      const initDiv = document.createElement("div");
+      initDiv.className = "turn-box";
+      initDiv.innerHTML = `<div class="turn-meta"><span>プロローグ</span><span>待機中</span></div>
+        <div class="turn-text">見知らぬ空の下、あなたの物語が始まる。最初の行動を選択してください。</div>`;
+      logEl.appendChild(initDiv);
+    } else {
+      state.turns.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "turn-box";
+        div.innerHTML = `
+          <div class="turn-meta">
+            <span>第${idx + 1}章：${escapeHtml(t.action)}</span>
+            <span>${escapeHtml(t.modelUsed || "")}</span>
+          </div>
+          <div class="turn-text">${escapeHtml(t.story)}</div>
+        `;
+        logEl.appendChild(div);
+      });
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // 選択肢
+    const choicesBox = document.getElementById("choices-box");
+    choicesBox.innerHTML = "";
+    state.choices.forEach((c, i) => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.disabled = isGenerating;
+      btn.innerHTML = `<span class="choice-num">${i + 1}.</span>${escapeHtml(c)}`;
+      btn.addEventListener("click", () => handleAction(c));
+      choicesBox.appendChild(btn);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  function setStatus(msg, type = "") {
+    const el = document.getElementById("status-msg");
+    el.textContent = msg;
+    el.className = "status-bar " + type;
+  }
+
+  // 軽量プロンプト構築（直近3ターンのみ送信してトークン削減）
+  function buildPrompt(action) {
+    const recent = state.turns.slice(-3).map((t, i) =>
+      `[直前履歴${i + 1}] 行動:${t.action} -> 結果:${t.story}`
+    ).join("\n");
+
+    return `あなたはTRPGのゲームマスターです。以下の設定と直近の経緯を踏まえ、次の展開を描写してください。
+
+【主人公】名前:${state.hero.name} / 職業:${state.hero.role} / 所持品・特技:${state.hero.items}
+【直近の経緯】
+${recent || "物語の開始直後"}
+【今回のプレイヤーの行動】
+${action}
+
+【出力ルール】
+- story: 300〜600字程度の臨場感ある日本語の物語本文（厳密な文字数合わせより自然な展開を優先）
+- choices: 次の行動選択肢を4つ（各20字以内）
+- 必ず指定のJSON形式のみで出力すること`;
+  }
+
+  // タイムアウト付きfetch
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Gemini単一モデル呼び出し
+  async function callGeminiModel(model, prompt, apiKey, timeoutMs) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const body = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.85,
+        maxOutputTokens: 1024,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            story: { type: "STRING" },
+            choices: {
+              type: "ARRAY",
+              items: { type: "STRING" }
+            }
+          },
+          required: ["story", "choices"]
+        }
+      }
+    };
+
+    const res = await fetchWithTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }, timeoutMs);
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status}: ${errText.slice(0, 120)}`);
+    }
+
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error("空のレスポンス");
+    return JSON.parse(text);
+  }
+
+  // OpenAI (ChatGPT) フォールバック呼び出し
+  async function callOpenAI(model, prompt, apiKey, timeoutMs) {
+    const res = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.85,
+        max_tokens: 1024,
+        response_format: { type: "json_object" },
+        messages: [
+          {
+            role: "system",
+            content: '必ず {"story": "物語本文", "choices": ["選択肢1", "選択肢2", "選択肢3", "選択肢4"]} のJSON形式のみで応答してください。'
+          },
+          { role: "user", content: prompt }
+        ]
+      })
+    }, timeoutMs);
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`OpenAI HTTP ${res.status}: ${errText.slice(0, 120)}`);
+    }
+
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content;
+    if (!text) throw new Error("OpenAI 空レスポンス");
+    return JSON.parse(text);
+  }
+
+  // 出力の自動補正（再生成ループなし）
+  function normalizeOutput(raw) {
+    const story = (raw?.story || "").trim();
+    if (story.length < 60) {
+      throw new Error("生成文が短すぎます");
+    }
+    let choices = Array.isArray(raw?.choices) ? raw.choices.map(c => String(c).trim()).filter(Boolean) : [];
+    const fallbacks = [
+      "周囲を慎重に観察する",
+      "状況に合わせて身構える",
+      "持ち物と状態を確認する",
+      "先へ進む道を探す"
+    ];
+    while (choices.length < 4) {
+      const nextFb = fallbacks.find(f => !choices.includes(f)) || `行動${choices.length + 1}`;
+      choices.push(nextFb);
+    }
+    return {
+      story,
+      choices: choices.slice(0, 4)
+    };
+  }
+
+  // マルチモデル順次フォールバック生成
+  async function generateWithFallback(prompt, onProgress) {
+    const timeoutMs = (Number(state.settings.timeoutSec) || 20) * 1000;
+    const errors = [];
+
+    // 1. Gemini複数モデルを順番に試行
+    const geminiKey = state.settings.geminiKey.trim();
+    const geminiModels = state.settings.geminiModels
+      .split(",")
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    if (geminiKey && geminiModels.length > 0) {
+      for (const model of geminiModels) {
+        try {
+          onProgress?.(`Gemini (${model}) で生成中...`);
+          const raw = await callGeminiModel(model, prompt, geminiKey, timeoutMs);
+          const normalized = normalizeOutput(raw);
+          return { ...normalized, modelUsed: model };
+        } catch (err) {
+          errors.push(`${model}: ${err.message}`);
+          // 503や混雑時は少しだけ待って次のモデルへ
+          await new Promise(r => setTimeout(r, 600));
+        }
+      }
+    }
+
+    // 2. Gemini全滅時はChatGPTへフォールバック
+    const openaiKey = state.settings.openaiKey.trim();
+    const openaiModel = state.settings.openaiModel.trim() || "gpt-4o-mini";
+
+    if (openaiKey) {
+      try {
+        onProgress?.(`Gemini混雑のため ChatGPT (${openaiModel}) に切替中...`);
+        const raw = await callOpenAI(openaiModel, prompt, openaiKey, timeoutMs);
+        const normalized = normalizeOutput(raw);
+        return { ...normalized, modelUsed: openaiModel };
+      } catch (err) {
+        errors.push(`${openaiModel}: ${err.message}`);
+      }
+    }
+
+    if (!geminiKey && !openaiKey) {
+      throw new Error("APIキーが未設定です。「AI・設定」タブからキーを入力してください。");
+    }
+
+    throw new Error("全モデルで生成に失敗しました -> " + errors.join(" / "));
+  }
+
+  async function handleAction(action) {
+    if (isGenerating) return;
+    isGenerating = true;
+    state.lastAction = action;
+    renderAll();
+
+    try {
+      const prompt = buildPrompt(action);
+      const result = await generateWithFallback(prompt, msg => setStatus(msg));
+      state.turns.push({
+        action,
+        story: result.story,
+        modelUsed: result.modelUsed
+      });
+      state.choices = result.choices;
+      saveState();
+      setStatus(`生成完了（使用モデル: ${result.modelUsed}）`, "ok");
+    } catch (err) {
+      setStatus(err.message, "error");
+    } finally {
+      isGenerating = false;
+      renderAll();
+    }
+  }
+
+  // イベント登録
+  document.getElementById("btn-save-settings").addEventListener("click", () => {
+    state.settings.geminiKey = document.getElementById("gemini-key").value.trim();
+    state.settings.geminiModels = document.getElementById("gemini-models").value.trim();
+    state.settings.openaiKey = document.getElementById("openai-key").value.trim();
+    state.settings.openaiModel = document.getElementById("openai-model").value.trim();
+    state.settings.timeoutSec = Number(document.getElementById("timeout-sec").value) || 20;
+    saveState();
+    const msg = document.getElementById("test-msg");
+    msg.textContent = "設定を保存しました。";
+    msg.className = "status-bar ok";
+  });
+
+  document.getElementById("btn-test-conn").addEventListener("click", async () => {
+    const msg = document.getElementById("test-msg");
+    msg.className = "status-bar";
+    try {
+      const res = await generateWithFallback(
+        '接続テストです。storyに100字程度の短い挨拶、choicesに4つの短い行動をJSONで返してください。',
+        t => { msg.textContent = t; }
+      );
+      msg.textContent = `接続成功！使用モデル: ${res.modelUsed}`;
+      msg.className = "status-bar ok";
+    } catch (err) {
+      msg.textContent = `接続失敗: ${err.message}`;
+      msg.className = "status-bar error";
+    }
+  });
+
+  document.getElementById("btn-save-hero").addEventListener("click", () => {
+    state.hero.name = document.getElementById("hero-name").value.trim() || "名もなき旅人";
+    state.hero.role = document.getElementById("hero-role").value.trim() || "駆け出しの冒険者";
+    state.hero.items = document.getElementById("hero-items").value.trim();
+    saveState();
+    setStatus("主人公設定を保存しました。", "ok");
+  });
+
+  document.getElementById("btn-retry-last").addEventListener("click", () => {
+    if (state.lastAction) handleAction(state.lastAction);
+  });
+
+  document.getElementById("btn-new-story").addEventListener("click", () => {
+    if (!confirm("現在の物語履歴をリセットして最初から始めますか？（API設定は保持されます）")) return;
+    state.turns = [];
+    state.choices = structuredClone(DEFAULT_STATE.choices);
+    saveState();
+    setStatus("新しい物語を開始しました。", "ok");
+    renderAll();
+  });
+
+  document.getElementById("btn-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `isekai_save_${Date.now()}.json`;
+    a.click();
+  });
+
+  document.getElementById("btn-import").addEventListener("click", () => {
+    document.getElementById("import-file").click();
+  });
+
+  document.getElementById("import-file").addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      state = JSON.parse(text);
+      saveState();
+      renderAll();
+      alert("セーブデータを読み込みました。");
+    } catch {
+      alert("JSONの読み込みに失敗しました。");
+    }
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    if (!confirm("APIキーを含む全データを初期化しますか？")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredClone(DEFAULT_STATE);
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

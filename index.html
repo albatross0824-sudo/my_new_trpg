@@ -15,8 +15,32 @@ header{position:sticky;top:0;z-index:10;background:#151823ed;backdrop-filter:blu
 main{max-width:1100px;margin:18px auto;padding:0 14px 60px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:#806337;border-color:#b48b4c;color:#fff}button.danger{border-color:#874f58;color:#ffc2c2}button:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:thin}.tabs button{white-space:nowrap}.tabs button.active{background:#806337;border-color:var(--gold)}
-.panel{background:linear-gradient(145deg,#1d2230,#181c27);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0002}.panel h2,.panel h3{margin:0 0 10px}.muted{color:var(--muted)}.gold{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#10141e;color:var(--text);border-radius:9px;padding:10px}textarea{min-height:90px;resize:vertical}.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #303647}.stat input{width:76px;text-align:center}.story{white-space:pre-wrap;line-height:2;font-size:15px;min-height:220px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{text-align:left;min-height:58px}.choice b{color:var(--gold);margin-right:8px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--muted);margin:2px}.bar{height:9px;background:#0d1018;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6f9fbd,#8bc7a1)}.hidden{display:none!important}.notice{border-left:3px solid var(--gold);padding:8px 12px;background:#2b2a25;border-radius:5px;color:#e8dfcb;font-size:13px}.small{font-size:12px}.manual details{border-bottom:1px solid var(--line);padding:10px 0}.manual summary{cursor:pointer;color:var(--gold);font-weight:700}.manual p{margin:7px 0;color:#c7cede}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.right{margin-left:auto}.danger-text{color:var(--red)}.good{color:var(--green)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.panel{background:linear-gradient(145deg,#1d2230,#181c27);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0002}.panel h2,.panel h3{margin:0 0 10px}.muted{color:var(--muted)}.gold{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#10141e;color:var(--text);border-radius:9px;padding:10px}textarea{min-height:90px;resize:vertical}.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #303647}
+.equipment-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.equipment-slot{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel2);min-width:0}
+.equipment-slot label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.equipment-slot select{padding:8px;font-size:13px}
+@media(max-width:420px){.equipment-grid{grid-template-columns:1fr 1fr;gap:6px}.equipment-slot{padding:7px}}
+.encyclopedia-nav button{flex:1;min-width:0;padding:8px 6px;font-size:13px}
+.encyclopedia-nav button.active{border-color:var(--gold);color:var(--gold);background:rgba(214,170,82,.10)}
+.ency-page{min-height:180px}
+.compact-stat-editor .stat{padding:4px 4px;min-height:38px}
+.compact-stat-editor .stat .row{gap:5px!important}
+.compact-stat-editor .stat button{min-width:34px!important;padding:3px 8px!important;line-height:1.2}
+.compact-stat-editor .stat b{min-width:28px!important}
+.stat input{width:76px;text-align:center}.story{white-space:pre-wrap;line-height:2;font-size:15px;min-height:220px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{text-align:left;min-height:58px}.choice b{color:var(--gold);margin-right:8px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--muted);margin:2px}.bar{height:9px;background:#0d1018;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6f9fbd,#8bc7a1)}.hidden{display:none!important}.notice{border-left:3px solid var(--gold);padding:8px 12px;background:#2b2a25;border-radius:5px;color:#e8dfcb;font-size:13px}.small{font-size:12px}.manual details{border-bottom:1px solid var(--line);padding:10px 0}.manual summary{cursor:pointer;color:var(--gold);font-weight:700}.manual p{margin:7px 0;color:#c7cede}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.right{margin-left:auto}.danger-text{color:var(--red)}.good{color:var(--green)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:600px){main{padding:0 10px 50px}.panel{padding:13px}.choices{grid-template-columns:1fr}.head{align-items:flex-start}.story{font-size:14px}.tabs button{padding:8px 10px}}
+
+.facility-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,6,12,.78);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.facility-overlay.hidden{display:none}
+.facility-window{width:min(760px,100%);max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 70px #0009}
+.facility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.facility-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);min-height:82px}
+.facility-card b{font-size:1rem}.facility-card span{font-size:.8rem;color:var(--muted)}
+.facility-detail{margin-top:14px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.facility-detail .row{flex-wrap:wrap}
+@media(max-width:420px){.facility-window{padding:12px}.facility-grid{gap:7px}.facility-card{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -48,6 +72,7 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 <h3>行動を選択</h3>
 <div id="choiceList" class="choices"><button class="choice" disabled>主人公作成後に選択肢が表示されます。</button></div>
 <div class="row" style="margin-top:12px"><button class="primary" id="nextBtn" onclick="generateStory()" disabled>物語を生成する</button><button onclick="showTab('character')">主人公を設定</button></div>
+<div class="row" style="margin-top:8px"><button type="button" onclick="openFacilities()">この地域の施設</button></div>
 <div class="notice" style="margin-top:12px">物語本文は毎回450～550字程度、選択肢は必ず4つを目標に生成します。AIの出力が条件を満たさない場合は再生成を試みます。</div>
 </div>
 </section>
@@ -81,21 +106,45 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 
 <section id="tab-status" class="hidden">
 <div class="panel"><h2>ステータス</h2><div class="grid"><div><div class="row"><b id="statusName">旅人</b><span class="pill" id="statusRace">人間</span><span class="pill" id="statusJob">戦士</span></div><p>レベル <b id="level">1</b>　経験値 <b id="exp">0</b></p><p>HP <b id="hp">100 / 100</b></p><div class="bar"><span id="hpBar" style="width:100%"></span></div><p>MP <b id="mp">40 / 40</b></p><div class="bar"><span id="mpBar" style="width:100%"></span></div><p>所持金 <b id="money">100</b> G</p></div><div><h3>能力値</h3><div id="stats"></div><p class="small muted">レベルアップ時に10ポイント獲得。各能力値の上限は999。</p></div></div>
-<div class="panel" style="margin-top:16px;background:var(--panel2)">
-<h3>能力値の自由振り分け</h3>
-<p class="small muted">ポイントを使って能力値を上げられます。－で10を超える割り振り分を戻し、ポイントを回収できます。</p>
-<div class="row" style="justify-content:space-between"><b>未使用ポイント</b><b id="availableStatPoints" class="good">0 pt</b></div>
-<div id="statusStatAllocation"></div>
+<div class="panel" style="margin-top:12px;padding:12px;background:var(--panel2)">
+<h3 style="margin:0 0 8px">能力値の振り分け</h3>
+<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="small muted">残りポイント</span><b id="availableStatPoints" class="good">0 pt</b></div>
+<div id="statusStatAllocation" class="compact-stat-editor"></div>
+<div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="primary" id="confirmStatAllocation" onclick="confirmStatAllocation()">振り分けを確定</button></div>
+<p id="statAllocationHint" class="small muted" style="margin:6px 0 0">変更内容は確定するまで仮保存です。</p>
 </div>
 <div class="row"><button onclick="levelUpDemo()">レベルアップ確認（テスト用）</button><button onclick="showTab('character')">主人公設定を編集</button></div></div>
 </section>
 
-<section id="tab-equipment" class="hidden"><div class="panel"><h2>装備</h2><p class="muted">装備は耐久度によって破壊されません。強化には素材が必要です。</p><div id="equipmentList">武器：初心者の剣<br>防具：旅人の服<br>装飾品：なし</div></div></section>
+<section id="tab-equipment" class="hidden">
+<div class="panel">
+<h2>装備</h2>
+<p class="muted small">部位ごとに装備を設定できます。同じ部位には1つだけ装備できます。装備変更はこの画面で確定してください。</p>
+<div class="equipment-grid" id="equipmentSlots"></div>
+<div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" class="primary" onclick="saveEquipmentChanges()">装備を確定</button></div>
+<p id="equipmentMessage" class="small muted">現在の装備が表示されています。</p>
+</div>
+</section>
 <section id="tab-inventory" class="hidden"><div class="panel"><h2>所持品</h2><div id="inventoryList">回復薬 × 3<br>旅人の保存食 × 3</div></div></section>
-<section id="tab-encyclopedia" class="hidden"><div class="panel"><h2>図鑑・記録</h2><div class="grid"><div><h3>人物図鑑</h3><p class="muted">出会ったNPC、会話履歴、関係、判明した秘密を記録します。</p><div id="npcBook">まだ登録された人物はいません。</div></div><div><h3>魔物図鑑</h3><p class="muted">遭遇・観察した魔物の特徴、弱点、行動を記録します。</p><div id="monsterBook">まだ登録された魔物はいません。</div></div><div><h3>装備図鑑</h3><p class="muted">入手した装備の性能・由来・強化履歴を記録します。</p></div><div><h3>冒険日誌</h3><div id="diary">冒険開始後に記録されます。</div></div></div></div></section>
+<section id="tab-encyclopedia" class="hidden">
+<div class="panel">
+<h2>図鑑</h2>
+<p class="muted small">項目ごとに独立したページで確認できます。</p>
+<div class="row encyclopedia-nav" style="gap:6px;margin-bottom:14px">
+<button type="button" data-ency-page="people" class="active" onclick="showEncyclopediaPage('people')">人物</button>
+<button type="button" data-ency-page="monsters" onclick="showEncyclopediaPage('monsters')">魔物</button>
+<button type="button" data-ency-page="equipment" onclick="showEncyclopediaPage('equipment')">装備</button>
+<button type="button" data-ency-page="diary" onclick="showEncyclopediaPage('diary')">冒険日誌</button>
+</div>
+<div id="ency-page-people" class="ency-page"><h3>人物図鑑</h3><p class="muted">出会ったNPC、会話履歴、関係、判明した秘密を記録します。</p><div id="npcBook">まだ登録された人物はいません。</div></div>
+<div id="ency-page-monsters" class="ency-page hidden"><h3>魔物図鑑</h3><p class="muted">遭遇・観察した魔物の特徴、弱点、行動を記録します。</p><div id="monsterBook">まだ登録された魔物はいません。</div></div>
+<div id="ency-page-equipment" class="ency-page hidden"><h3>装備図鑑</h3><p class="muted">入手した装備の性能・由来・強化履歴を記録します。</p><div id="equipmentBook">装備情報はまだ登録されていません。</div></div>
+<div id="ency-page-diary" class="ency-page hidden"><h3>冒険日誌</h3><p class="muted">冒険中の出来事や重要な記録を時系列で確認できます。</p><div id="encyDiary">冒険開始後に記録されます。</div></div>
+</div>
+</section>
 
 <section id="tab-manual" class="hidden">
-<div class="panel manual"><h2>冒険者マニュアル</h2><p class="muted">ゲームのルール・仕様・操作方法をいつでも確認できます。今後の更新で追加されたルールもここに収録します。</p>
+<div class="panel manual"><h2>マニュアル</h2><p class="muted">ゲームのルール・仕様・操作方法をいつでも確認できます。今後の更新で追加されたルールもここに収録します。</p>
 <input id="manualSearch" placeholder="マニュアル内を検索…" oninput="filterManual()">
 <div id="manualContent">
 <details open><summary>基本ルール・物語</summary><p>物語本文は1回につき500字程度（目安450～550字）、選択肢は必ず4つです。プレイヤーは重要な行動・決断を選び、AIは日常的な細かな描写を補助します。AIは主人公の重大な決断や感情を勝手に確定しません。</p><p>物語生成後や重要な行動の後には自動保存します。物語の内容は既存の世界設定・人物・アイテム情報を優先し、矛盾する設定を勝手に上書きしません。</p></details>
@@ -106,6 +155,7 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 <details><summary>能力判定・戦闘</summary><p>判定はサイコロではなく確率方式。基礎能力値を中心に、技能・装備・環境・相手・状況で補正し、成功率は0～99%。結果は成功か失敗。失敗時は時間・資源の消費、警戒上昇、敵への発覚など状況に応じた結果になります。</p><p>STRは力・近接、VITは耐久・毒病耐性、AGIは回避・隠密・反応、DEXは精密作業・罠・弓、INTは知識・魔法理論、WISは精神耐性・魔力制御、LUKは幸運、CHAは交渉・説得に影響します。</p><p>戦闘はコマンド選択と自動行動の組み合わせ。行動順はAGIを基準とします。主人公は1ターンに1行動、仲間と敵は状況に応じて行動します。逃走を選べるのは主人公のみで、パーティ全体が逃走を試みます。逃走失敗時は反撃を受ける場合があります。</p><p>属性は火・水・風・土・雷・氷・光・闇の8種類。弱点・耐性・無効・吸収があります。毒、麻痺、睡眠、混乱、沈黙、出血、凍結、火傷、石化、呪い、恐怖、魅了、盲目などの状態異常があります。</p></details>
 <details><summary>パーティ・仲間</summary><p>パーティは主人公を含め最大4人。仲間は独自の能力・職業・装備・性格・記憶を持ち、自律的に戦闘行動を選択します。仲間への個別行動命令は行わず、主人公が逃走を選んだ場合のみ全員で逃走を試みます。</p><p>戦闘に参加する仲間が経験値を獲得し、控えの仲間は経験値を獲得しません。仲間の装備は能力・種族・職業・所持品に基づいて自動管理します。</p></details>
 <details><summary>NPC・記憶・人間関係</summary><p>NPCは個別の性格・価値観・口調・背景・所属を持ちます。NPCごとに全会話記録と重要事項の長期記憶を保存します。約束、依頼、貸し借り、印象、関係性、秘密、情報の入手経路などが重要記憶になります。</p><p>NPCは自分が経験したこと、または噂・報告などで知り得たことだけを知ります。好感度・信頼度・警戒度・恐怖度・感謝度を個別に管理します。重要NPCは詳細シミュレーション、近隣NPCは状況に応じて詳細化、遠方NPCは要約処理します。</p></details>
+<details><summary>地域施設</summary><p>施設は地域ごとに配置が異なります。大都市には宿屋・武器防具屋・道具屋・冒険者ギルド・教会・鍛冶屋に加えて専門施設が存在する場合があります。中規模の街には主要施設、小さな村には宿屋・道具屋など最低限の施設、辺境には施設が少ないか存在しません。施設一覧から施設を選ぶと専用画面が開き、閉じると物語画面に戻ります。宿屋では宿泊してHP・MPを回復でき、道具屋では基本的な消耗品を購入できます。施設の専門機能は段階的に拡張します。</p></details>
 <details><summary>時間・天候・食事・回復</summary><p>ゲーム内時間、日付、曜日、季節、朝・昼・夕・夜・深夜を管理します。移動、戦闘、会話、休息、施設利用で時間が進みます。天候は地域・季節・時間で変化し、視界・移動・戦闘・遭遇・採集などに影響します。</p><p>食事は任意のバフ要素で、空腹によるペナルティはありません。異なる効果は重複可能、同じ効果は重複せず、同じ料理を食べ直しても効果時間は延長されません。</p><p>戦闘後にHP・MPは自動回復しません。睡眠・休息、回復アイテム、魔法、宿などの施設で回復します。レベルアップ時はHP・MPが回復します。</p></details>
 <details><summary>探索・クエスト・世界</summary><p>移動・探索中に地域の危険度、天候、地形、時間などに応じてランダム遭遇が発生します。ボスや特殊魔物には固定条件があります。</p><p>クエストはメイン、サブ、ギルド、職業、勢力、個人、隠し、連鎖型があります。サブ系の同時受注上限は10件。自動発生イベントは発見されるまで受注扱いになりません。失敗・期限切れ・放棄も履歴に残ります。</p></details>
 <details><summary>犯罪・名声・経済・施設</summary><p>窃盗、強盗、暴行、殺人、不法侵入、詐欺、密輸、魔法犯罪などがあり、地域や国家・種族文化によって法律が異なります。目撃者・証拠・通報・捜査によって発覚し、指名手配、賞金、施設利用制限、逮捕・裁判・投獄などにつながります。</p><p>名声・評判は国、地域、組織、種族、町などごとに管理し、情報が伝わった範囲で影響します。価格、加入資格、施設利用、NPCの態度、依頼などに影響します。</p><p>通貨は共通通貨とギルドポイント・魔法貨幣・闘技場トークンなどの特殊通貨を想定。装備に耐久度はなく破壊されません。強化は素材を消費し、失敗で装備が消滅しない方式を基本とします。</p><p>店・ギルド・宿・教会・鍛冶屋・錬金術店・闇市場・図書館などは専用画面を持ちます。商品・価格・在庫はゲームデータで管理し、AIが勝手に創作・変更しません。</p></details>
@@ -135,13 +185,51 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 </section>
 <footer>異世界年代記 RPG prototype · Gemini / Groq API integration · ローカルセーブ</footer>
 </main>
+
+<div id="facilityOverlay" class="facility-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="facilityTitle">
+  <div class="facility-window">
+    <div class="row" style="align-items:center"><h2 id="facilityTitle">地域の施設</h2><button class="right" type="button" onclick="closeFacilities()">閉じる</button></div>
+    <p id="facilityRegion" class="muted small"></p>
+    <div id="facilityList" class="facility-grid"></div>
+    <div id="facilityDetail" class="facility-detail hidden"></div>
+  </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const statNames=['STR','VIT','AGI','DEX','INT','WIS','LUK','CHA'];
 const statLabels=['筋力','体力','敏捷','器用','知力','精神','幸運','魅力'];
 let game={created:false,started:false,character:{name:'旅人',gender:'男性',age:18,race:'人間',job:'戦士',background:'平凡な家庭に生まれた転移者',fame:'地域・種族・組織ごとに異なる',money:100,appearance:'落ち着いた雰囲気。旅に適した服装。',personality:'状況をよく観察し、自分の判断で行動する。',memory:'前世の記憶は断片的に残っている。特別なチート能力は持たない。'},stats:{STR:10,VIT:10,AGI:10,DEX:10,INT:10,WIS:10,LUK:10,CHA:10},statPoints:40,level:1,exp:0,hp:100,maxHp:100,mp:40,maxMp:40,money:100,day:1,time:'朝',place:'始まりの地',story:'',choices:[],inventory:[{name:'回復薬',qty:3},{name:'旅人の保存食',qty:3}],equipment:{weapon:'初心者の剣',armor:'旅人の服',accessory:'なし'},diary:[],npcs:[],monsters:[],history:[]};
+const equipmentSlotDefs=[
+{key:'head',label:'頭部',kind:'頭部',legacy:null},
+{key:'body',label:'胴体',kind:'胴体',legacy:'armor'},
+{key:'arms',label:'腕',kind:'腕',legacy:null},
+{key:'legs',label:'脚部',kind:'脚部',legacy:null},
+{key:'feet',label:'足',kind:'足',legacy:null},
+{key:'back',label:'背中',kind:'背中',legacy:null},
+{key:'rightHand',label:'右手',kind:'武器',legacy:'weapon'},
+{key:'leftHand',label:'左手',kind:'盾・左手装備',legacy:null},
+{key:'neck',label:'首',kind:'首',legacy:'accessory'},
+{key:'ringLeft',label:'指輪（左）',kind:'指輪',legacy:null},
+{key:'ringRight',label:'指輪（右）',kind:'指輪',legacy:null},
+{key:'waist',label:'腰',kind:'腰',legacy:null},
+{key:'ears',label:'耳',kind:'耳',legacy:null}
+];
+function normalizeEquipment(){const old=game.equipment||{};const slots=old.slots||{};const normalized={};for(const d of equipmentSlotDefs){normalized[d.key]=slots[d.key]|| (d.legacy?old[d.legacy]:'') || '';}game.equipment={...old,slots:normalized};}
+let pendingEquipment=null;
+function equipmentOptionsFor(slot){const inv=game.inventory||[];const candidates=inv.filter(x=>Number(x.qty)>0&&(x.slot===slot.key||x.kind===slot.kind||x.category===slot.kind||x.type===slot.kind)).map(x=>x.name);const current=game.equipment.slots[slot.key];if(current&&!candidates.includes(current))candidates.unshift(current);return [...new Set(candidates)];}
+function renderEquipment(){normalizeEquipment();pendingEquipment={...game.equipment.slots};const root=$('equipmentSlots');if(!root)return;root.innerHTML=equipmentSlotDefs.map(slot=>{const options=equipmentOptionsFor(slot);const current=pendingEquipment[slot.key]||'';return `<div class="equipment-slot"><label for="equip-${slot.key}">${slot.label}</label><select id="equip-${slot.key}" onchange="stageEquipment('${slot.key}',this.value)"><option value="">未装備</option>${options.map(name=>`<option value="${escapeHtml(name)}" ${name===current?'selected':''}>${escapeHtml(name)}</option>`).join('')}</select></div>`;}).join('');$('equipmentMessage').textContent='装備を選択して「装備を確定」を押してください。';}
+function stageEquipment(key,value){if(!pendingEquipment)return;pendingEquipment[key]=value;}
+function saveEquipmentChanges(){if(!pendingEquipment)return;const right=pendingEquipment.rightHand||'',left=pendingEquipment.leftHand||'';const rightTwoHand=/両手|ツーハンド/.test(right);const leftTwoHand=/両手|ツーハンド/.test(left);if(rightTwoHand&&left){alert('両手武器を装備する場合、左手は空けてください。');renderEquipment();return;}if(leftTwoHand&&right){alert('左手の両手装備を使う場合、右手は空けてください。');renderEquipment();return;}game.equipment.slots={...pendingEquipment};game.equipment.weapon=game.equipment.slots.rightHand;game.equipment.armor=game.equipment.slots.body;game.equipment.accessory=game.equipment.slots.neck;saveGame();renderEquipment();$('equipmentMessage').textContent='装備を更新しました。';if($('equipmentList'))$('equipmentList').innerHTML=equipmentSlotDefs.map(d=>`${d.label}：${escapeHtml(game.equipment.slots[d.key]||'未装備')}`).join('<br>');}
 let selectedChoice=null;
-function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='status')renderStatus();if(tab==='character')renderAllocation();window.scrollTo({top:0,behavior:'smooth'});}
+let pendingStats=null;
+let pendingStatPoints=null;
+let currentEncyclopediaPage='people';
+function showEncyclopediaPage(page){const pages=['people','monsters','equipment','diary'];if(!pages.includes(page))page='people';currentEncyclopediaPage=page;pages.forEach(key=>{const el=$('ency-page-'+key);if(el)el.classList.toggle('hidden',key!==page);});document.querySelectorAll('[data-ency-page]').forEach(btn=>btn.classList.toggle('active',btn.dataset.encyPage===page));renderEncyclopediaPage(page);}
+function renderEncyclopediaPage(page){if(page==='diary'&&$('encyDiary'))$('encyDiary').innerHTML=(game.diary||[]).slice().reverse().map(x=>escapeHtml(x)).join('<br>')||'冒険開始後に記録されます。';if(page==='equipment'&&$('equipmentBook')){normalizeEquipment();const entries=equipmentSlotDefs.map(d=>[d.label,game.equipment.slots[d.key]]).filter(x=>x[1]);$('equipmentBook').innerHTML=entries.length?entries.map(([label,value])=>`<div class="stat"><span>${label}</span><b>${escapeHtml(value)}</b></div>`).join(''):'装備情報はまだ登録されていません。';}if(page==='people'&&$('npcBook')){$('npcBook').innerHTML=(game.npcs||[]).length?(game.npcs||[]).map(n=>`<div class="panel"><b>${escapeHtml(n.name||'名前不明')}</b><p class="small muted">${escapeHtml(n.description||n.relationship||'記録された詳細はありません。')}</p></div>`).join(''):'まだ登録された人物はいません。';}if(page==='monsters'&&$('monsterBook')){$('monsterBook').innerHTML=(game.monsters||[]).length?(game.monsters||[]).map(m=>`<div class="panel"><b>${escapeHtml(m.name||'名称不明')}</b><p class="small muted">${escapeHtml(m.description||m.notes||'記録された詳細はありません。')}</p></div>`).join(''):'まだ登録された魔物はいません。';}}
+
+
+function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='status')renderStatus();if(tab==='character')renderAllocation();if(tab==='equipment')renderEquipment();if(tab==='encyclopedia')showEncyclopediaPage(currentEncyclopediaPage);window.scrollTo({top:0,behavior:'smooth'});}
 function charFromForm(){game.character={name:$('cName').value||'旅人',gender:$('cGender').value,age:Math.max(1,+$('cAge').value||18),race:$('cRace').value,job:$('cJob').value,background:$('cBackground').value, fame:$('cFame').value,money:+$('cMoney').value||0,appearance:$('cAppearance').value,personality:$('cPersonality').value,memory:$('cMemory').value};}
 function saveCharacter(){charFromForm();game.money=game.character.money;saveGame();alert('主人公設定を保存しました。');}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -149,7 +237,89 @@ function randomizeAppearance(){$('cAppearance').value=pick(['黒髪で灰色の�
 function randomizePersonality(){$('cPersonality').value=pick(['慎重で観察力に優れ、約束を重んじる。','好奇心旺盛で大胆。困っている人を放っておけない。','寡黙で合理的。信頼した相手には誠実。','負けず嫌いで誇り高いが、仲間思い。']);}
 function randomizeBackground(){$('cBackground').value=pick(['辺境の村で育った転移者','商家に生まれた異世界転生者','冒険者の家系に生まれた転移者','記憶の一部を失い森で目覚めた者','小さな町で育った孤児']);}
 function randomizeAll(){ $('cName').value=pick(['アレン','リゼ','カイル','ミリア','ノア','セレナ','ユリウス','フィオ']);$('cGender').value=pick(['男性','女性','その他']);$('cAge').value=pick([16,18,20,24,28,35]);$('cRace').selectedIndex=Math.floor(Math.random()*$('cRace').options.length);$('cJob').selectedIndex=Math.floor(Math.random()*$('cJob').options.length);randomizeBackground();randomizeAppearance();randomizePersonality();$('cMemory').value=pick(['前世の記憶は断片的に残っている。','前世の職業と一般知識を覚えている。','転移の直前と理由だけが曖昧になっている。']);$('cMoney').value=pick([30,80,100,250,500]);}
-function startAdventure(){charFromForm();game.created=true;game.started=true;game.money=game.character.money;game.stats=normalizeStats(game.stats);game.statPoints=Math.max(0,Number(game.statPoints??40)||0);game.hp=game.maxHp=100+game.stats.VIT*5;game.mp=game.maxMp=40+game.stats.INT*2+game.stats.WIS*2;game.story='主人公の設定が確定しました。GeminiまたはGroqのAPIキーを設定して「物語を生成する」を押すと、あなたの設定を反映した序章が始まります。';game.choices=['周囲を慎重に観察する','近くの人物に話しかける','町や集落を探して移動する','自分の持ち物と能力を確認する'];game.diary.push('冒険開始：'+game.character.name+'として旅立つ。');$('nextBtn').disabled=false;renderStory();renderStatus();saveGame();showTab('story');}
+function startAdventure(){pendingStats=null;pendingStatPoints=null;charFromForm();game.created=true;game.started=true;game.money=game.character.money;game.stats=normalizeStats(game.stats);game.statPoints=Math.max(0,Number(game.statPoints??40)||0);normalizeEquipment();game.hp=game.maxHp=100+game.stats.VIT*5;game.mp=game.maxMp=40+game.stats.INT*2+game.stats.WIS*2;game.story='主人公の設定が確定しました。GeminiまたはGroqのAPIキーを設定して「物語を生成する」を押すと、あなたの設定を反映した序章が始まります。';game.choices=['周囲を慎重に観察する','近くの人物に話しかける','町や集落を探して移動する','自分の持ち物と能力を確認する'];game.diary.push('冒険開始：'+game.character.name+'として旅立つ。');$('nextBtn').disabled=false;renderStory();renderStatus();saveGame();showTab('story');}
+
+const facilityCatalog = {
+  inn:{name:'宿屋',desc:'宿泊してHP・MPを回復できます。',action:'inn'},
+  arms:{name:'武器・防具屋',desc:'旅に必要な装備を扱う店です。',action:'shop'},
+  item:{name:'道具屋',desc:'回復薬や旅の道具を購入できます。',action:'shop'},
+  guild:{name:'冒険者ギルド',desc:'依頼の確認・受注窓口です。',action:'guild'},
+  church:{name:'教会',desc:'祈りと治療を受けられる施設です。',action:'church'},
+  forge:{name:'鍛冶屋',desc:'装備の修理・強化を依頼できます。',action:'forge'},
+  market:{name:'市場',desc:'地域の商人が品物を売買しています。',action:'shop'},
+  stable:{name:'馬小屋',desc:'乗用動物や移動手段を扱います。',action:'stable'},
+  mage:{name:'魔術工房',desc:'魔法具や触媒を扱う専門施設です。',action:'special'}
+};
+function getRegionType(){
+  const p=String(game.place||'').toLowerCase();
+  if(/大都市|王都|帝都|首都|大都会|大きな都市|capital|metropolis/.test(p)) return '大都市';
+  if(/辺境|荒野| frontier|frontier|未開地|魔境/.test(p)) return '辺境';
+  if(/村|集落|里|小村|village|hamlet/.test(p)) return '小さな村';
+  if(/街|都市|城下町|港町|town|city/.test(p)) return '中規模の街';
+  return '小さな村';
+}
+function getRegionalFacilities(){
+  const region=getRegionType();
+  if(region==='大都市') return ['inn','arms','item','guild','church','forge','market','stable','mage'];
+  if(region==='中規模の街') return ['inn','arms','item','guild',...(game.day%2===0?['church']:['forge']),'market'];
+  if(region==='小さな村') return ['inn','item',...(game.day%3===0?['church']:[])];
+  return game.place && /集落|宿場|開拓村/.test(game.place) ? ['inn'] : [];
+}
+function openFacilities(){
+  if(!game.started){alert('冒険を開始すると施設を利用できます。');return;}
+  $('facilityTitle').textContent='地域の施設';
+  $('facilityRegion').textContent=`現在地：${game.place} ／ 地域区分：${getRegionType()} ／ 時刻：${game.time}`;
+  $('facilityDetail').classList.add('hidden');
+  const facilities=getRegionalFacilities();
+  $('facilityList').innerHTML=facilities.length?facilities.map(k=>{const f=facilityCatalog[k];return `<button class="facility-card" type="button" onclick="openFacility('${k}')"><b>${f.name}</b><span>${f.desc}</span></button>`;}).join(''):'<div class="notice">この地域には現在利用できる施設がありません。近隣の街道や集落を探してみましょう。</div>';
+  $('facilityOverlay').classList.remove('hidden');
+}
+function closeFacilities(){$('facilityOverlay').classList.add('hidden');}
+function facilityPanel(title,body){$('facilityDetail').innerHTML=`<div class="row"><h3>${title}</h3><button class="right" type="button" onclick="$('facilityDetail').classList.add('hidden')">戻る</button></div>${body}`;$('facilityDetail').classList.remove('hidden');}
+function openFacility(key){
+  const f=facilityCatalog[key];if(!f)return;
+  if(key==='inn'){
+    facilityPanel(f.name,`<p>一泊して休息します。料金：10 G</p><button type="button" class="primary" onclick="useInn()">宿泊する</button>`);
+  }else if(key==='item'){
+    facilityPanel(f.name,`<p>回復薬：25 G ／ 旅人の保存食：10 G</p><div class="row"><button type="button" onclick="buyFacilityItem('回復薬',25)">回復薬を購入</button><button type="button" onclick="buyFacilityItem('旅人の保存食',10)">保存食を購入</button></div>`);
+  }else if(key==='guild'){
+    facilityPanel(f.name,`<p>掲示板には地域の依頼が集まっています。</p><p class="muted small">依頼の自動生成・報酬管理は今後の拡張項目です。現在はギルドの窓口画面を利用できます。</p>`);
+  }else if(key==='church'){
+    facilityPanel(f.name,`<p>祈りと治療を受けます。料金：20 G</p><button type="button" onclick="useChurch()">治療を受ける</button>`);
+  }else if(key==='forge'){
+    facilityPanel(f.name,`<p>鍛冶屋では装備の修理・強化を依頼できます。</p><p class="muted small">装備強化・修理の詳細な数値処理は今後の拡張項目です。</p>`);
+  }else if(key==='arms'||key==='market'){
+    facilityPanel(f.name,`<p>地域の品揃えを確認できます。</p><p class="muted small">装備の購入・売却は、アイテムの価格・装備条件データを整備した段階で有効化します。</p>`);
+  }else{
+    facilityPanel(f.name,`<p>${f.desc}</p><p class="muted small">この施設の専門機能は今後の拡張項目です。</p>`);
+  }
+}
+function advanceFacilityTime(hours){
+  const order=['朝','昼','夕','夜','深夜'];let idx=order.indexOf(game.time);if(idx<0)idx=0;
+  for(let i=0;i<hours;i++){idx++;if(idx>=order.length){idx=0;game.day=(Number(game.day)||1)+1;}}
+  game.time=order[idx];
+}
+function useInn(){
+  if((Number(game.money)||0)<10){alert('所持金が足りません。');return;}
+  game.money-=10;game.character.money=game.money;game.hp=game.maxHp;game.mp=game.maxMp;advanceFacilityTime(2);
+  game.diary=game.diary||[];game.diary.push(`${game.place}の宿屋で休息した。HP・MPが全回復した。`);
+  saveGame();renderStory();renderStatus();openFacilities();facilityPanel('宿屋','<p class="good">宿泊しました。HP・MPが全回復し、時間が進みました。</p>');
+}
+function buyFacilityItem(name,price){
+  if((Number(game.money)||0)<price){alert('所持金が足りません。');return;}
+  game.money-=price;game.character.money=game.money;game.inventory=game.inventory||[];
+  const found=game.inventory.find(x=>x.name===name);if(found)found.qty=(Number(found.qty)||0)+1;else game.inventory.push({name,qty:1});
+  game.diary=game.diary||[];game.diary.push(`${name}を${price} Gで購入した。`);
+  saveGame();renderStatus();renderInventoryIfPresent();openFacility('item');alert(`${name}を購入しました。`);
+}
+function useChurch(){
+  if((Number(game.money)||0)<20){alert('所持金が足りません。');return;}
+  game.money-=20;game.character.money=game.money;game.hp=game.maxHp;game.mp=game.maxMp;
+  advanceFacilityTime(1);game.diary=game.diary||[];game.diary.push('教会で治療を受けた。');
+  saveGame();renderStory();renderStatus();openFacilities();facilityPanel('教会','<p class="good">治療を受け、HP・MPが全回復しました。</p>');
+}
+function renderInventoryIfPresent(){const el=$('inventoryList');if(el)el.innerHTML=(game.inventory||[]).map(x=>`${escapeHtml(x.name)} × ${Number(x.qty)||0}`).join('<br>')||'所持品はありません。'}
+
 function renderStory(){$('storyText').textContent=game.story||'まだ物語は始まっていません。';$('worldClock').textContent=`第${game.day}日・${game.time}`;$('placeTag').textContent=game.place;$('choiceList').innerHTML='';game.choices.slice(0,4).forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<b>${i+1}.</b> ${escapeHtml(c)}`;b.onclick=()=>{selectedChoice=c;document.querySelectorAll('.choice').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';$('storyMeta').textContent='選択中：'+c;};$('choiceList').appendChild(b);});$('nextBtn').disabled=!game.started;}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function buildPrompt(action){return `あなたは日本語の異世界ファンタジーRPGのゲームマスターです。ゲームデータと整合性を守り、プレイヤーの重大な決断を代行しないでください。\n主人公:${JSON.stringify(game.character)}\n能力値:${JSON.stringify(game.stats)} レベル:${game.level} HP:${game.hp}/${game.maxHp} MP:${game.mp}/${game.maxMp} 所持金:${game.money}\n現在地:${game.place} 日数:${game.day} 時間:${game.time}\nこれまでの物語:${game.story}\nプレイヤーの今回の選択:${action||'冒険の導入を開始'}\n出力はJSONのみ。形式:{\"story\":\"日本語本文\",\"choices\":[\"選択肢1\",\"選択肢2\",\"選択肢3\",\"選択肢4\"],\"place\":\"場所名\",\"time\":\"朝/昼/夕/夜/深夜\",\"day\":1,\"summary\":\"短い記録\"}\nstoryは日本語で約500文字（450～550文字を目安）。choicesは必ず4つ。既存設定と矛盾させず、主人公の行動や感情を勝手に決めない。存在しないアイテム・通貨・能力変化を勝手に付与しない。重大なゲーム状態の変更はsummaryで提案するだけにし、数値を直接変更しない。`;}
@@ -160,26 +330,27 @@ async function callAIWithFallback(prompt){let order=(localStorage.getItem('iseka
 async function generateStory(){if(!game.started)return;if(!localStorage.getItem('isekai_api_key')&&!localStorage.getItem('isekai_groq_api_key')){showTab('settings');alert('先にGeminiまたはGroqのAPIキーを設定してください。');return;}let action=selectedChoice;let btn=$('nextBtn');btn.disabled=true;btn.textContent='物語を生成中…';try{let result=await callAIWithFallback(buildPrompt(action));if(!result.story||!Array.isArray(result.choices)||result.choices.length!==4)throw new Error('AIの出力形式が正しくありません。もう一度お試しください。');let len=[...result.story].length;if(len<800||len>1000){let fix=await callAIWithFallback(`次の物語本文を内容を保って日本語450～550文字程度（目標約500文字）に整え、選択肢4つを維持してJSONで返してください。本文:${result.story}\n選択肢:${JSON.stringify(result.choices)}\n形式:{\"story\":\"...\",\"choices\":[\"...\",\"...\",\"...\",\"...\"]}`);if(fix.story)result.story=fix.story;if(fix.choices?.length===4)result.choices=fix.choices;}
 game.story=result.story;game.choices=result.choices;game.place=result.place||game.place;game.time=result.time||game.time;game.day=Number(result.day)||game.day;game.history.push({action:action||'序章',summary:result.summary||'',story:result.story});game.diary.push(`第${game.day}日：${result.summary||action||'物語が進行した'}`);selectedChoice=null;$('storyMeta').textContent=`本文 ${[...game.story].length} 文字 · 選択肢4つ` ;renderStory();saveGame();}catch(e){alert('物語の生成に失敗しました：'+e.message);}finally{btn.disabled=false;btn.textContent='物語を生成する';}}
 function normalizeStats(stats){let out={};for(const s of statNames){let n=Number(stats?.[s]);out[s]=Number.isFinite(n)?Math.min(999,Math.max(10,Math.floor(n))):10;}return out;}
-function allocationRows(containerId,mode){const root=$(containerId);if(!root)return;root.innerHTML=statNames.map((s,i)=>`<div class="stat"><span>${s} ${statLabels[i]}</span><span class="row" style="gap:6px"><button type="button" style="min-width:38px;padding:5px 9px" onclick="changeStat('${s}',-1,'${mode}')" ${game.stats[s]<=10?'disabled':''}>－</button><b style="min-width:30px;text-align:center">${game.stats[s]}</b><button type="button" style="min-width:38px;padding:5px 9px" onclick="changeStat('${s}',1,'${mode}')" ${game.statPoints<=0||game.stats[s]>=999?'disabled':''}>＋</button></span></div>`).join('');}
-function renderAllocation(){game.stats=normalizeStats(game.stats);game.statPoints=Math.max(0,Math.floor(Number(game.statPoints)||0));if($('creationPoints'))$('creationPoints').textContent=game.statPoints+' pt';if($('availableStatPoints'))$('availableStatPoints').textContent=game.statPoints+' pt';allocationRows('creationStats','creation');allocationRows('statusStatAllocation','status');}
+function allocationRows(containerId,mode){const root=$(containerId);if(!root)return;const stats=mode==='status'?(pendingStats||game.stats):game.stats;const points=mode==='status'?(pendingStatPoints??game.statPoints):game.statPoints;root.innerHTML=statNames.map((s)=>`<div class="stat"><span>${s} ${statLabels[statNames.indexOf(s)]}</span><span class="row" style="gap:5px"><button type="button" aria-label="${s}を1下げる" onclick="changeStat('${s}',-1,'${mode}')" ${stats[s]<=10?'disabled':''}>－</button><b style="min-width:28px;text-align:center">${stats[s]}</b><button type="button" aria-label="${s}を1上げる" onclick="changeStat('${s}',1,'${mode}')" ${points<=0||stats[s]>=999?'disabled':''}>＋</button></span></div>`).join('');}
+function renderAllocation(){game.stats=normalizeStats(game.stats);game.statPoints=Math.max(0,Math.floor(Number(game.statPoints)||0));if($('creationPoints'))$('creationPoints').textContent=game.statPoints+' pt';if($('availableStatPoints'))$('availableStatPoints').textContent=(pendingStatPoints??game.statPoints)+' pt';allocationRows('creationStats','creation');allocationRows('statusStatAllocation','status');if($('confirmStatAllocation'))$('confirmStatAllocation').disabled=!pendingStats||JSON.stringify(pendingStats)===JSON.stringify(game.stats);if($('statAllocationHint'))$('statAllocationHint').textContent=pendingStats?'変更内容は未確定です。「振り分けを確定」で反映します。':'＋・－で調整してから確定してください。';}
 function updateDerivedResources(oldMaxHp,oldMaxMp){game.maxHp=100+game.stats.VIT*5;game.maxMp=40+game.stats.INT*2+game.stats.WIS*2;if(oldMaxHp!=null)game.hp=Math.min(game.maxHp,Math.max(0,(Number(game.hp)||0)+(game.maxHp-oldMaxHp)));if(oldMaxMp!=null)game.mp=Math.min(game.maxMp,Math.max(0,(Number(game.mp)||0)+(game.maxMp-oldMaxMp)));}
-function changeStat(stat,delta,mode){if(!statNames.includes(stat))return;game.stats=normalizeStats(game.stats);game.statPoints=Math.max(0,Math.floor(Number(game.statPoints)||0));let next=game.stats[stat]+delta;if(delta>0){if(game.statPoints<=0||next>999)return;game.statPoints--;}else{if(next<10)return;game.statPoints++;}let oldHp=game.maxHp,oldMp=game.maxMp;game.stats[stat]=next;updateDerivedResources(oldHp,oldMp);renderStatus();renderAllocation();saveGame();}
+function changeStat(stat,delta,mode){if(!statNames.includes(stat))return;if(mode==='status'){if(!pendingStats){pendingStats={...game.stats};pendingStatPoints=game.statPoints;}let next=pendingStats[stat]+delta;if(delta>0){if(pendingStatPoints<=0||next>999)return;pendingStatPoints--;}else{if(next<10)return;pendingStatPoints++;}pendingStats[stat]=next;renderAllocation();return;}let next=game.stats[stat]+delta;if(delta>0){if(game.statPoints<=0||next>999)return;game.statPoints--;}else{if(next<10)return;game.statPoints++;}game.stats[stat]=next;renderAllocation();saveGame();}
+function confirmStatAllocation(){if(!pendingStats)return;const oldMaxHp=game.maxHp,oldMaxMp=game.maxMp;game.stats=normalizeStats(pendingStats);game.statPoints=Math.max(0,Math.floor(Number(pendingStatPoints)||0));pendingStats=null;pendingStatPoints=null;updateDerivedResources(oldMaxHp,oldMaxMp);renderStatus();saveGame();if($('statAllocationHint'))$('statAllocationHint').textContent='能力値の振り分けを保存しました。';}
 function randomizeStatAllocation(){if(game.started){alert('ランダム初期配分は冒険開始前のみ利用できます。冒険開始後は－ボタンで割り振りを戻して再配分してください。');return;}game.stats={STR:10,VIT:10,AGI:10,DEX:10,INT:10,WIS:10,LUK:10,CHA:10};game.statPoints=40;let remaining=40;while(remaining>0){let available=statNames.filter(s=>game.stats[s]<999);if(!available.length)break;let s=pick(available);game.stats[s]++;remaining--;}game.statPoints=remaining;renderStatus();renderAllocation();saveGame();}
 function resetStatAllocation(){if(game.started){alert('冒険開始後は初期能力値への一括リセットはできません。各能力値の－ボタンでポイントを戻してください。');return;}let spent=statNames.reduce((n,s)=>n+Math.max(0,(game.stats?.[s]||10)-10),0);game.stats={STR:10,VIT:10,AGI:10,DEX:10,INT:10,WIS:10,LUK:10,CHA:10};game.statPoints+=spent;let oldHp=game.maxHp,oldMp=game.maxMp;updateDerivedResources(oldHp,oldMp);renderStatus();renderAllocation();saveGame();}
-function renderStatus(){let c=game.character;$('statusName').textContent=c.name;$('statusRace').textContent=c.race;$('statusJob').textContent=c.job;$('level').textContent=game.level;$('exp').textContent=game.exp;$('hp').textContent=`${game.hp} / ${game.maxHp}`;$('mp').textContent=`${game.mp} / ${game.maxMp}`;$('money').textContent=game.money;$('hpBar').style.width=Math.max(0,game.hp/game.maxHp*100)+'%';$('mpBar').style.width=Math.max(0,game.mp/game.maxMp*100)+'%';$('stats').innerHTML=statNames.map((s,i)=>`<div class="stat"><span>${s} ${statLabels[i]}</span><b>${game.stats[s]}</b></div>`).join('');renderAllocation();$('inventoryList').innerHTML=game.inventory.map(x=>`${escapeHtml(x.name)} × ${x.qty}`).join('<br>')||'なし';$('equipmentList').innerHTML=`武器：${escapeHtml(game.equipment.weapon)}<br>防具：${escapeHtml(game.equipment.armor)}<br>装飾品：${escapeHtml(game.equipment.accessory)}`;$('diary').innerHTML=game.diary.slice(-30).map(escapeHtml).join('<br>')||'記録なし';}
+function renderStatus(){let c=game.character;$('statusName').textContent=c.name;$('statusRace').textContent=c.race;$('statusJob').textContent=c.job;$('level').textContent=game.level;$('exp').textContent=game.exp;$('hp').textContent=`${game.hp} / ${game.maxHp}`;$('mp').textContent=`${game.mp} / ${game.maxMp}`;$('money').textContent=game.money;$('hpBar').style.width=Math.max(0,game.hp/game.maxHp*100)+'%';$('mpBar').style.width=Math.max(0,game.mp/game.maxMp*100)+'%';$('stats').innerHTML=statNames.map((s,i)=>`<div class="stat"><span>${s} ${statLabels[i]}</span><b>${game.stats[s]}</b></div>`).join('');renderAllocation();$('inventoryList').innerHTML=game.inventory.map(x=>`${escapeHtml(x.name)} × ${x.qty}`).join('<br>')||'なし';normalizeEquipment();$('equipmentList').innerHTML=equipmentSlotDefs.map(d=>`${d.label}：${escapeHtml(game.equipment.slots[d.key]||'未装備')}`).join('<br>');$('diary').innerHTML=game.diary.slice(-30).map(escapeHtml).join('<br>')||'記録なし';}
 function levelUpDemo(){game.level++;game.exp=0;game.statPoints=(Number(game.statPoints)||0)+10;game.hp=game.maxHp;game.mp=game.maxMp;alert('レベルアップ！能力値振り分けポイントを10獲得しました。ステータス画面で自由に振り分けられます。');renderStatus();saveGame();}
 function saveSettings(){localStorage.setItem('isekai_api_key',$('apiKey').value.trim());localStorage.setItem('isekai_model',$('modelName').value.trim()||'gemini-2.5-flash');localStorage.setItem('isekai_groq_api_key',$('groqApiKey').value.trim());localStorage.setItem('isekai_groq_model',$('groqModelName').value.trim()||'qwen/qwen3.8-27b');localStorage.setItem('isekai_api_order',$('apiOrder').value||'gemini,groq');$('apiStatus').textContent='設定を保存しました。';}
 async function testGemini(){saveSettings();$('geminiStatus').textContent='接続確認中…';try{await callGemini('次の内容をJSONのみで返してください：{"status":"接続成功"}');$('geminiStatus').textContent='接続成功';}catch(e){$('geminiStatus').textContent='接続失敗：'+e.message;}}
 async function testGroq(){saveSettings();$('groqStatus').textContent='接続確認中…';try{await callGroq('次の内容をJSONのみで返してください：{"status":"接続成功"}',128);$('groqStatus').textContent='接続成功';}catch(e){$('groqStatus').textContent='接続失敗：'+e.message;}}
 function saveGame(){charFromFormIfExists();let slot=$('slot')?.value||'1';localStorage.setItem('isekai_save_'+slot,JSON.stringify(game));$('saveState').textContent='保存済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});}
 function charFromFormIfExists(){if($('cName')){game.character.name=$('cName').value||game.character.name;}}
-function loadGame(){let slot=$('slot').value;let raw=localStorage.getItem('isekai_save_'+slot);if(!raw){alert('このセーブ枠にはデータがありません。');return;}try{game=JSON.parse(raw);game.stats=normalizeStats(game.stats);if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();alert('読み込みました。');}catch(e){alert('セーブデータを読み込めませんでした。');}}
+function loadGame(){pendingStats=null;pendingStatPoints=null;let slot=$('slot').value;let raw=localStorage.getItem('isekai_save_'+slot);if(!raw){alert('このセーブ枠にはデータがありません。');return;}try{game=JSON.parse(raw);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();alert('読み込みました。');}catch(e){alert('セーブデータを読み込めませんでした。');}}
 function fillCharacter(){let c=game.character;for(let [id,k] of Object.entries({cName:'name',cGender:'gender',cAge:'age',cRace:'race',cJob:'job',cBackground:'background',cFame:'fame',cMoney:'money',cAppearance:'appearance',cPersonality:'personality',cMemory:'memory'})){if($(id))$(id).value=c[k]??'';}}
 function exportSave(){let blob=new Blob([JSON.stringify(game,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='isekai-chronicle-save.json';a.click();URL.revokeObjectURL(a.href);}
-function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{game=JSON.parse(r.result);game.stats=normalizeStats(game.stats);if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();saveGame();alert('バックアップを読み込みました。');}catch(err){alert('ファイル形式が正しくありません。');}};r.readAsText(f);}
+function importSave(e){pendingStats=null;pendingStatPoints=null;let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{game=JSON.parse(r.result);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();saveGame();alert('バックアップを読み込みました。');}catch(err){alert('ファイル形式が正しくありません。');}};r.readAsText(f);}
 function resetGame(){if(!confirm('現在の冒険データを初期化します。事前にバックアップしてください。'))return;localStorage.removeItem('isekai_save_'+$('slot').value);location.reload();}
 function filterManual(){let q=$('manualSearch').value.toLowerCase();document.querySelectorAll('#manualContent details').forEach(d=>{d.classList.toggle('hidden',q&&!d.textContent.toLowerCase().includes(q));if(q&&d.textContent.toLowerCase().includes(q))d.open=true;});}
 window.addEventListener('beforeunload',()=>{if(game.started)localStorage.setItem('isekai_autosave',JSON.stringify(game));});
-(function init(){let auto=localStorage.getItem('isekai_autosave');if(auto){try{game=JSON.parse(auto);game.stats=normalizeStats(game.stats);if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();$('nextBtn').disabled=!game.started;$('saveState').textContent='自動保存データあり';}catch(e){}}$('apiKey').value=localStorage.getItem('isekai_api_key')||'';$('modelName').value=localStorage.getItem('isekai_model')||'gemini-2.5-flash';$('groqApiKey').value=localStorage.getItem('isekai_groq_api_key')||'';$('groqModelName').value=localStorage.getItem('isekai_groq_model')||'qwen/qwen3.8-27b';$('apiOrder').value=localStorage.getItem('isekai_api_order')||'gemini,groq';if(game.started)renderStory();})();
+(function init(){let auto=localStorage.getItem('isekai_autosave');if(auto){try{game=JSON.parse(auto);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();$('nextBtn').disabled=!game.started;$('saveState').textContent='自動保存データあり';}catch(e){}}$('apiKey').value=localStorage.getItem('isekai_api_key')||'';$('modelName').value=localStorage.getItem('isekai_model')||'gemini-2.5-flash';$('groqApiKey').value=localStorage.getItem('isekai_groq_api_key')||'';$('groqModelName').value=localStorage.getItem('isekai_groq_model')||'qwen/qwen3.8-27b';$('apiOrder').value=localStorage.getItem('isekai_api_order')||'gemini,groq';if(game.started)renderStory();})();
 </script>
 </body></html>

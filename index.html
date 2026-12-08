@@ -1,0 +1,1289 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>異世界テキストRPG</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101116;
+  --panel: #1b1d26;
+  --panel2: #252835;
+  --text: #e8e8ee;
+  --muted: #a0a4b5;
+  --accent: #a78bfa;
+  --border: #373a49;
+  --danger: #ef6464;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+header {
+  max-width: 900px;
+  margin: 0 auto 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+button.primary {
+  background: #59448c;
+  border-color: #8065c4;
+}
+
+button.danger {
+  color: #ff9b9b;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #11131a;
+  color: var(--text);
+  margin: 6px 0 12px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  background: var(--panel2);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.stat small {
+  color: var(--muted);
+  display: block;
+}
+
+.stat strong {
+  font-size: 17px;
+}
+
+#story {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  min-height: 180px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
+
+#status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (min-width: 650px) {
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>異世界テキストRPG</h1>
+  <button id="settingsButton">設定</button>
+</header>
+
+<main>
+
+  <section class="panel" id="settingsPanel">
+
+    <h2>Gemini API設定</h2>
+
+    <label for="apiKey">Gemini APIキー</label>
+    <input
+      id="apiKey"
+      type="password"
+      placeholder="APIキーを入力"
+    >
+
+    <label for="model">使用モデル</label>
+    <select id="model">
+      <option value="gemini-3.5-flash-lite">
+        Gemini 3.5 Flash-Lite
+      </option>
+    </select>
+
+    <div class="row">
+      <button class="primary" id="saveSettings">
+        設定を保存
+      </button>
+
+      <button id="closeSettings">
+        閉じる
+      </button>
+    </div>
+
+    <p class="muted">
+      Gemini APIキーはこのブラウザのLocalStorageに保存されます。
+    </p>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>プレイヤー情報</h2>
+
+    <div class="stat-grid">
+
+      <div class="stat">
+        <small>レベル</small>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat">
+        <small>HP</small>
+        <strong id="hp">100 / 100</strong>
+      </div>
+
+      <div class="stat">
+        <small>MP</small>
+        <strong id="mp">30 / 30</strong>
+      </div>
+
+      <div class="stat">
+        <small>経験値</small>
+        <strong id="exp">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>攻撃力</small>
+        <strong id="attack">10</strong>
+      </div>
+
+      <div class="stat">
+        <small>防御力</small>
+        <strong id="defense">5</strong>
+      </div>
+
+      <div class="stat">
+        <small>所持金</small>
+        <strong id="gold">100 G</strong>
+      </div>
+
+      <div class="stat">
+        <small>現在地</small>
+        <strong id="location">始まりの村</strong>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel">
+
+    <h2>物語</h2>
+
+    <div id="story">
+あなたは見知らぬ世界で目を覚ました。
+目の前には小さな村が広がっている。
+    </div>
+
+    <p id="status">
+      行動を選択してください。
+    </p>
+
+    <div id="choices">
+
+      <button class="choice" data-action="村の様子を調べる">
+        村の様子を調べる
+      </button>
+
+      <button class="choice" data-action="村人に話しかける">
+        村人に話しかける
+      </button>
+
+      <button class="choice" data-action="村の外へ出る">
+        村の外へ出る
+      </button>
+
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>自由行動</h2>
+
+    <textarea
+      id="customAction"
+      placeholder="自由に行動を入力してください"
+    ></textarea>
+
+    <button class="primary" id="sendAction">
+      行動する
+    </button>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>装備</h2>
+    <div id="equipment">
+      武器：なし<br>
+      防具：なし
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>所持品</h2>
+    <div id="inventory">
+      まだ何も持っていない。
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>スキル</h2>
+    <div id="skills">
+      習得スキル：なし
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>NPCの記憶</h2>
+    <div id="npcMemory">
+      まだ誰とも出会っていない。
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>ゲーム管理</h2>
+
+    <div class="row">
+
+      <button id="saveGame">
+        セーブ
+      </button>
+
+      <button id="loadGame">
+        ロード
+      </button>
+
+      <button class="danger" id="resetGame">
+        最初から
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+// ========================================
+// 基本設定
+// ========================================
+
+const STORAGE_KEY = "isekai_rpg_gemini_v1";
+const SETTINGS_KEY = "isekai_rpg_gemini_settings_v1";
+
+// 使用するGeminiモデル
+// 古いモデル名は使用しない
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+
+const OLD_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.5-pro"
+];
+
+// ========================================
+// 初期ゲームデータ
+// ========================================
+
+const defaultState = {
+
+  level: 1,
+
+  hp: 100,
+  maxHp: 100,
+
+  mp: 30,
+  maxMp: 30,
+
+  exp: 0,
+
+  attack: 10,
+  defense: 5,
+
+  gold: 100,
+
+  location: "始まりの村",
+
+  story:
+    "あなたは見知らぬ世界で目を覚ました。\n" +
+    "目の前には小さな村が広がっている。",
+
+  choices: [
+    "村の様子を調べる",
+    "村人に話しかける",
+    "村の外へ出る"
+  ],
+
+  equipment: {
+    weapon: "なし",
+    armor: "なし"
+  },
+
+  inventory: [],
+
+  skills: [],
+
+  npcMemory: [],
+
+  history: []
+
+};
+
+let state = structuredClone(defaultState);
+
+let busy = false;
+
+
+// ========================================
+// 共通処理
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+
+function setStatus(message) {
+  $("status").textContent = message;
+}
+
+
+// ========================================
+// Gemini設定
+// ========================================
+
+function getSettings() {
+
+  try {
+
+    return JSON.parse(
+      localStorage.getItem(SETTINGS_KEY)
+    ) || {};
+
+  } catch (error) {
+
+    return {};
+
+  }
+
+}
+
+
+// ========================================
+// 古いモデル設定の自動更新
+// ========================================
+
+function migrateSettings() {
+
+  const settings = getSettings();
+
+  const oldModel =
+    OLD_MODELS.includes(settings.model);
+
+  const invalidModel =
+    settings.model !== DEFAULT_MODEL;
+
+  if (!settings.model || oldModel || invalidModel) {
+
+    settings.model = DEFAULT_MODEL;
+
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify(settings)
+    );
+
+  }
+
+  return settings;
+
+}
+
+
+// ========================================
+// 設定画面への反映
+// ========================================
+
+function loadSettings() {
+
+  const settings = migrateSettings();
+
+  $("apiKey").value =
+    settings.apiKey || "";
+
+  $("model").value =
+    DEFAULT_MODEL;
+
+}
+
+
+// ========================================
+// 設定保存
+// ========================================
+
+function saveSettings() {
+
+  const settings = {
+
+    apiKey: $("apiKey").value.trim(),
+
+    model: DEFAULT_MODEL
+
+  };
+
+  localStorage.setItem(
+    SETTINGS_KEY,
+    JSON.stringify(settings)
+  );
+
+  setStatus(
+    "Gemini API設定を保存しました。"
+  );
+
+}
+
+
+// ========================================
+// HTMLエスケープ
+// ========================================
+
+function escapeHtml(value) {
+
+  return String(value).replace(
+    /[&<>"']/g,
+    char => ({
+
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+
+    })[char]
+  );
+
+}
+
+
+// ========================================
+// 画面更新
+// ========================================
+
+function render() {
+
+  $("level").textContent =
+    state.level;
+
+  $("hp").textContent =
+    `${state.hp} / ${state.maxHp}`;
+
+  $("mp").textContent =
+    `${state.mp} / ${state.maxMp}`;
+
+  $("exp").textContent =
+    state.exp;
+
+  $("attack").textContent =
+    state.attack;
+
+  $("defense").textContent =
+    state.defense;
+
+  $("gold").textContent =
+    `${state.gold} G`;
+
+  $("location").textContent =
+    state.location;
+
+  $("story").textContent =
+    state.story;
+
+
+  $("equipment").innerHTML =
+
+    `武器：${escapeHtml(state.equipment.weapon)}<br>` +
+
+    `防具：${escapeHtml(state.equipment.armor)}`;
+
+
+  $("inventory").textContent =
+
+    state.inventory.length
+
+      ? state.inventory.join("、")
+
+      : "まだ何も持っていない。";
+
+
+  $("skills").textContent =
+
+    state.skills.length
+
+      ? state.skills.join("、")
+
+      : "習得スキル：なし";
+
+
+  $("npcMemory").textContent =
+
+    state.npcMemory.length
+
+      ? state.npcMemory
+          .map(n => `${n.name}：${n.memory}`)
+          .join("\n")
+
+      : "まだ誰とも出会っていない。";
+
+
+  // 選択肢の再生成
+
+  $("choices").innerHTML = "";
+
+  state.choices.forEach(choice => {
+
+    const button =
+      document.createElement("button");
+
+    button.className = "choice";
+
+    button.textContent = choice;
+
+    button.addEventListener(
+      "click",
+      () => performAction(choice)
+    );
+
+    $("choices").appendChild(button);
+
+  });
+
+}
+
+
+// ========================================
+// セーブ
+// ========================================
+
+function saveGame() {
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(state)
+  );
+
+  setStatus(
+    "ゲームをセーブしました。"
+  );
+
+}
+
+
+// ========================================
+// ロード
+// ========================================
+
+function loadGame() {
+
+  try {
+
+    const saved =
+      localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+
+      setStatus(
+        "セーブデータがありません。"
+      );
+
+      return;
+
+    }
+
+    state = {
+
+      ...structuredClone(defaultState),
+
+      ...JSON.parse(saved)
+
+    };
+
+    render();
+
+    setStatus(
+      "セーブデータをロードしました。"
+    );
+
+  } catch (error) {
+
+    setStatus(
+      "ロードに失敗しました。"
+    );
+
+    console.error(error);
+
+  }
+
+}
+
+
+// ========================================
+// ゲームリセット
+// ========================================
+
+function resetGame() {
+
+  if (!confirm(
+    "ゲームを最初からやり直しますか？"
+  )) return;
+
+  state =
+    structuredClone(defaultState);
+
+  saveGame();
+
+  render();
+
+  setStatus(
+    "新しい冒険を開始しました。"
+  );
+
+}
+
+
+// ========================================
+// Gemini送信用プロンプト
+// ========================================
+
+function buildPrompt(action) {
+
+  const history =
+    state.history.slice(-12);
+
+  return `
+
+あなたは日本語の異世界ファンタジーRPGのゲームマスターです。
+
+プレイヤーの行動に応じて物語を進行させてください。
+
+結果は必ずJSONのみで返してください。
+Markdownのコードブロックは不要です。
+
+【現在の状態】
+
+${JSON.stringify({
+
+  level: state.level,
+
+  hp: state.hp,
+  maxHp: state.maxHp,
+
+  mp: state.mp,
+  maxMp: state.maxMp,
+
+  exp: state.exp,
+
+  attack: state.attack,
+  defense: state.defense,
+
+  gold: state.gold,
+
+  location: state.location,
+
+  equipment: state.equipment,
+
+  inventory: state.inventory,
+
+  skills: state.skills,
+
+  npcMemory: state.npcMemory
+
+})}
+
+
+【直近の行動履歴】
+
+${JSON.stringify(history)}
+
+
+【今回の行動】
+
+${action}
+
+
+【出力形式】
+
+{
+  "story": "物語の描写",
+
+  "choices": [
+    "選択肢1",
+    "選択肢2",
+    "選択肢3"
+  ],
+
+  "player": {
+
+    "hp": ${state.hp},
+
+    "mp": ${state.mp},
+
+    "exp": ${state.exp},
+
+    "gold": ${state.gold},
+
+    "location": "${state.location}",
+
+    "attack": ${state.attack},
+
+    "defense": ${state.defense}
+
+  },
+
+  "equipment": {
+
+    "weapon": "${state.equipment.weapon}",
+
+    "armor": "${state.equipment.armor}"
+
+  },
+
+  "inventory": [],
+
+  "skills": [],
+
+  "npcMemory": [],
+
+  "historySummary": "今回の出来事の短い要約"
+
+}
+
+
+【ルール】
+
+- 数値は不自然に急増・減少させない。
+- HPとMPは最大値を超えない。
+- 死亡や敗北も状況に応じて発生する。
+- NPCとの会話や出来事を記憶に反映する。
+- アイテムや装備は物語に合わせて追加・変更する。
+- 選択肢は2～4個用意する。
+- JSON以外の文章を出力しない。
+
+`;
+
+}
+
+
+// ========================================
+// Gemini API通信
+// ========================================
+
+async function callGemini(prompt) {
+
+  const settings =
+    migrateSettings();
+
+  if (!settings.apiKey) {
+
+    throw new Error(
+      "Gemini APIキーを設定してください。"
+    );
+
+  }
+
+  const model =
+    DEFAULT_MODEL;
+
+
+  // Gemini API URL
+
+  const endpoint =
+
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+
+
+  const response = await fetch(endpoint, {
+
+    method: "POST",
+
+    headers: {
+
+      "Content-Type": "application/json"
+
+    },
+
+    body: JSON.stringify({
+
+      contents: [{
+
+        role: "user",
+
+        parts: [{
+
+          text: prompt
+
+        }]
+
+      }],
+
+      generationConfig: {
+
+        temperature: 0.9,
+
+        responseMimeType: "application/json"
+
+      }
+
+    })
+
+  });
+
+
+  if (!response.ok) {
+
+    const detail =
+      await response.text();
+
+    throw new Error(
+      `Gemini APIエラー (${response.status}): ${detail}`
+    );
+
+  }
+
+
+  const data =
+    await response.json();
+
+
+  const text =
+    data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("");
+
+
+  if (!text) {
+
+    throw new Error(
+      "Geminiから回答を取得できませんでした。"
+    );
+
+  }
+
+
+  return JSON.parse(text);
+
+}
+
+
+// ========================================
+// Geminiの応答をゲームに反映
+// ========================================
+
+function applyResult(result) {
+
+  if (!result || typeof result !== "object") {
+
+    throw new Error(
+      "AIの応答形式が正しくありません。"
+    );
+
+  }
+
+
+  state.story =
+    String(
+      result.story ||
+      "物語を進められませんでした。"
+    );
+
+
+  if (Array.isArray(result.choices)) {
+
+    state.choices =
+      result.choices
+        .slice(0, 4)
+        .map(String);
+
+  }
+
+
+  const player =
+    result.player || {};
+
+
+  for (const key of [
+
+    "hp",
+    "mp",
+    "exp",
+    "gold",
+    "attack",
+    "defense"
+
+  ]) {
+
+    if (
+      Number.isFinite(Number(player[key]))
+    ) {
+
+      state[key] =
+        Number(player[key]);
+
+    }
+
+  }
+
+
+  state.hp =
+    Math.max(
+      0,
+      Math.min(state.maxHp, state.hp)
+    );
+
+
+  state.mp =
+    Math.max(
+      0,
+      Math.min(state.maxMp, state.mp)
+    );
+
+
+  state.exp =
+    Math.max(0, state.exp);
+
+
+  state.gold =
+    Math.max(0, state.gold);
+
+
+  if (player.location) {
+
+    state.location =
+      String(player.location);
+
+  }
+
+
+  if (
+    result.equipment &&
+    typeof result.equipment === "object"
+  ) {
+
+    state.equipment = {
+
+      weapon: String(
+        result.equipment.weapon ||
+        state.equipment.weapon
+      ),
+
+      armor: String(
+        result.equipment.armor ||
+        state.equipment.armor
+      )
+
+    };
+
+  }
+
+
+  if (Array.isArray(result.inventory)) {
+
+    state.inventory =
+      result.inventory.map(String);
+
+  }
+
+
+  if (Array.isArray(result.skills)) {
+
+    state.skills =
+      result.skills.map(String);
+
+  }
+
+
+  if (Array.isArray(result.npcMemory)) {
+
+    state.npcMemory =
+
+      result.npcMemory
+
+        .filter(n =>
+          n && typeof n === "object"
+        )
+
+        .map(n => ({
+
+          name: String(
+            n.name || "不明な人物"
+          ),
+
+          memory: String(
+            n.memory || ""
+          )
+
+        }));
+
+  }
+
+
+  if (result.historySummary) {
+
+    state.history.push({
+
+      action: result.historySummary,
+
+      location: state.location
+
+    });
+
+    state.history =
+      state.history.slice(-30);
+
+  }
+
+
+  render();
+
+  saveGame();
+
+}
+
+
+// ========================================
+// プレイヤー行動
+// ========================================
+
+async function performAction(action) {
+
+  if (busy) return;
+
+  busy = true;
+
+  setStatus(
+    "Geminiが物語を生成しています……"
+  );
+
+
+  try {
+
+    const prompt =
+      buildPrompt(action);
+
+    const result =
+      await callGemini(prompt);
+
+    applyResult(result);
+
+    setStatus(
+      "行動が完了しました。"
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    setStatus(
+      error.message ||
+      "エラーが発生しました。"
+    );
+
+  } finally {
+
+    busy = false;
+
+  }
+
+}
+
+
+// ========================================
+// イベント設定
+// ========================================
+
+$("settingsButton").addEventListener(
+  "click",
+  () => {
+
+    $("settingsPanel")
+      .classList.toggle("hidden");
+
+  }
+);
+
+
+$("closeSettings").addEventListener(
+  "click",
+  () => {
+
+    $("settingsPanel")
+      .classList.add("hidden");
+
+  }
+);
+
+
+$("saveSettings").addEventListener(
+  "click",
+  saveSettings
+);
+
+
+$("sendAction").addEventListener(
+  "click",
+  () => {
+
+    const action =
+      $("customAction").value.trim();
+
+    if (!action) return;
+
+    $("customAction").value = "";
+
+    performAction(action);
+
+  }
+);
+
+
+$("saveGame").addEventListener(
+  "click",
+  saveGame
+);
+
+
+$("loadGame").addEventListener(
+  "click",
+  loadGame
+);
+
+
+$("resetGame").addEventListener(
+  "click",
+  resetGame
+);
+
+
+// ========================================
+// 起動処理
+// ========================================
+
+// 古いモデル設定を自動更新
+loadSettings();
+
+// セーブデータ読み込み
+loadGame();
+
+// 画面描画
+render();
+
+</script>
+
+</body>
+</html>

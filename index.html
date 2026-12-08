@@ -63,7 +63,10 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
  .status-stat-grid{column-gap:7px}
 }
 
-</style>
+
+.status-initial-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.status-initial-tools button{font-size:12px;padding:7px 10px}
+\n</style>
 </head>
 <body>
 <header><div class="head"><div><div class="brand">異世界年代記</div><div class="sub">あなたの選択が、世界と世代の歴史になる</div></div><div class="row"><span id="saveState" class="sub">未保存</span><button onclick="saveGame()">保存</button></div></div></header>
@@ -112,12 +115,6 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 <div class="field"><label>初期名声</label><select id="cFame"><option>地域・種族・組織ごとに異なる</option></select></div>
 <div class="field"><label>初期所持金</label><input id="cMoney" type="number" value="100"></div>
 </div>
-<div class="panel" style="margin-top:16px;background:var(--panel2)">
-<h3>初期能力値の振り分け</h3>
-<p class="small muted">各能力値10から開始し、ボーナス40ポイントを自由に配分できます。未使用ポイントは冒険開始後も保持されます。各能力値の上限は999です。</p>
-<div class="row" style="justify-content:space-between"><b>残りポイント</b><b id="creationPoints" class="good">40 pt</b></div>
-<div id="creationStats"></div>
-<div class="row" style="margin-top:10px"><button type="button" onclick="randomizeStatAllocation()">40ポイントをランダム配分</button><button type="button" onclick="resetStatAllocation()">初期状態に戻す</button></div>
 </div>
 <h3 style="margin-top:18px">外見</h3><div class="field"><textarea id="cAppearance">落ち着いた雰囲気。旅に適した服装。</textarea></div>
 <h3 style="margin-top:14px">性格</h3><div class="field"><textarea id="cPersonality">状況をよく観察し、自分の判断で行動する。</textarea></div>
@@ -139,8 +136,9 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
     </div>
     <div class="status-allocation">
       <div class="row status-allocation-heading"><h3>能力値・振り分け</h3><span class="small muted">残り <b id="availableStatPoints" class="good">0 pt</b></span></div>
-      <div id="statusStatAllocation" class="compact-stat-editor status-stat-grid"></div>
+      <div id="statusStatAllocation" class="compact-stat-editor status-stat-grid"></div>\n      <div id="stats" class="hidden"></div>
       <div class="row status-confirm-row"><button type="button" class="primary" id="confirmStatAllocation">振り分けを確定</button></div>
+      <div class="row status-initial-tools"><button type="button" onclick="randomizeStatAllocation()">初期40ポイントをランダム配分</button><button type="button" onclick="resetStatAllocation()">初期配分に戻す</button></div>
       <p id="statAllocationHint" class="small muted" style="margin:5px 0 0">＋・－で調整してから確定してください。</p>
       <p class="small muted">レベルアップ時に10ポイント獲得。各能力値の上限は999。</p>
     </div>
@@ -402,7 +400,7 @@ function exportSave(){let blob=new Blob([JSON.stringify(game,null,2)],{type:'app
 function importSave(e){pendingStats=null;pendingStatPoints=null;let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{game=JSON.parse(r.result);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();saveGame();alert('バックアップを読み込みました。');}catch(err){alert('ファイル形式が正しくありません。');}};r.readAsText(f);}
 function resetGame(){if(!confirm('現在の冒険データを初期化します。事前にバックアップしてください。'))return;localStorage.removeItem('isekai_save_'+$('slot').value);location.reload();}
 function filterManual(){let q=$('manualSearch').value.toLowerCase();document.querySelectorAll('#manualContent details').forEach(d=>{d.classList.toggle('hidden',q&&!d.textContent.toLowerCase().includes(q));if(q&&d.textContent.toLowerCase().includes(q))d.open=true;});}
-// グローバル公開（ホーム画面Webアプリでの呼び出し互換性）
+// グローバル公開（ホーム画面Webアプリでの呼び出し互換性）\nwindow.randomizeStatAllocation=randomizeStatAllocation;\nwindow.resetStatAllocation=resetStatAllocation;
 window.changeStat=changeStat;
 window.confirmStatAllocation=confirmStatAllocation;
 window.addEventListener('beforeunload',()=>{if(game.started)localStorage.setItem('isekai_autosave',JSON.stringify(game));});

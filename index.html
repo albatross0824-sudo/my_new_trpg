@@ -41,6 +41,28 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 .facility-detail .row{flex-wrap:wrap}
 @media(max-width:420px){.facility-window{padding:12px}.facility-grid{gap:7px}.facility-card{padding:10px}}
 
+
+/* Compact unified status panel */
+.status-summary{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.status-identity,.status-allocation{min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.status-identity p{margin:9px 0 5px}
+.status-allocation-heading{justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px}
+.status-allocation-heading h3{margin:0}
+.status-stat-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.status-stat-grid .stat{padding:4px 2px;min-width:0;font-size:13px}
+.status-stat-grid .stat .row{gap:3px!important;flex-shrink:0}
+.status-stat-grid .stat button{min-width:29px!important;padding:3px 6px!important}
+.status-stat-grid .stat b{min-width:23px!important}
+.status-confirm-row{justify-content:flex-end;margin-top:8px}
+.status-actions{margin-top:12px;flex-wrap:wrap}
+@media(max-width:560px){
+ .status-summary{grid-template-columns:1fr;gap:9px}
+ .status-identity{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-items:center}
+ .status-identity .row{grid-column:1/-1}
+ .status-identity p{margin:5px 0}
+ .status-stat-grid{column-gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -48,7 +70,7 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 <main>
 <div class="toolbar">
 <button class="primary" onclick="showTab('story')">冒険へ</button>
-<button onclick="showTab('manual')">冒険者マニュアル</button>
+
 <button onclick="showTab('settings')">設定・セーブ</button>
 </div>
 <nav class="tabs" id="tabs">
@@ -105,15 +127,26 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 </section>
 
 <section id="tab-status" class="hidden">
-<div class="panel"><h2>ステータス</h2><div class="grid"><div><div class="row"><b id="statusName">旅人</b><span class="pill" id="statusRace">人間</span><span class="pill" id="statusJob">戦士</span></div><p>レベル <b id="level">1</b>　経験値 <b id="exp">0</b></p><p>HP <b id="hp">100 / 100</b></p><div class="bar"><span id="hpBar" style="width:100%"></span></div><p>MP <b id="mp">40 / 40</b></p><div class="bar"><span id="mpBar" style="width:100%"></span></div><p>所持金 <b id="money">100</b> G</p></div><div><h3>能力値</h3><div id="stats"></div><p class="small muted">レベルアップ時に10ポイント獲得。各能力値の上限は999。</p></div></div>
-<div class="panel" style="margin-top:12px;padding:12px;background:var(--panel2)">
-<h3 style="margin:0 0 8px">能力値の振り分け</h3>
-<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="small muted">残りポイント</span><b id="availableStatPoints" class="good">0 pt</b></div>
-<div id="statusStatAllocation" class="compact-stat-editor"></div>
-<div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="primary" id="confirmStatAllocation" onclick="confirmStatAllocation()">振り分けを確定</button></div>
-<p id="statAllocationHint" class="small muted" style="margin:6px 0 0">変更内容は確定するまで仮保存です。</p>
+<div class="panel status-combined">
+  <h2>ステータス</h2>
+  <div class="status-summary">
+    <div class="status-identity">
+      <div class="row"><b id="statusName">旅人</b><span class="pill" id="statusRace">人間</span><span class="pill" id="statusJob">戦士</span></div>
+      <p>レベル <b id="level">1</b>　経験値 <b id="exp">0</b></p>
+      <p>HP <b id="hp">100 / 100</b></p><div class="bar"><span id="hpBar" style="width:100%"></span></div>
+      <p>MP <b id="mp">40 / 40</b></p><div class="bar"><span id="mpBar" style="width:100%"></span></div>
+      <p>所持金 <b id="money">100</b> G</p>
+    </div>
+    <div class="status-allocation">
+      <div class="row status-allocation-heading"><h3>能力値・振り分け</h3><span class="small muted">残り <b id="availableStatPoints" class="good">0 pt</b></span></div>
+      <div id="statusStatAllocation" class="compact-stat-editor status-stat-grid"></div>
+      <div class="row status-confirm-row"><button type="button" class="primary" id="confirmStatAllocation" onclick="confirmStatAllocation()">振り分けを確定</button></div>
+      <p id="statAllocationHint" class="small muted" style="margin:5px 0 0">＋・－で調整してから確定してください。</p>
+      <p class="small muted">レベルアップ時に10ポイント獲得。各能力値の上限は999。</p>
+    </div>
+  </div>
+  <div class="row status-actions"><button onclick="levelUpDemo()">レベルアップ確認（テスト用）</button><button onclick="showTab('character')">主人公設定を編集</button></div>
 </div>
-<div class="row"><button onclick="levelUpDemo()">レベルアップ確認（テスト用）</button><button onclick="showTab('character')">主人公設定を編集</button></div></div>
 </section>
 
 <section id="tab-equipment" class="hidden">

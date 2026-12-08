@@ -204,9 +204,31 @@ button,.btn,select,input,textarea{font:inherit}button{border:1px solid var(--lin
 <div class="row" style="margin-top:8px"><button onclick="testGemini()">Gemini接続テスト</button><span id="geminiStatus" class="small muted"></span></div>
 <hr style="border-color:var(--line);margin:16px 0">
 <div class="field"><label>Groq APIキー</label><input id="groqApiKey" type="password" placeholder="gsk_..."></div>
-<div class="field" style="margin-top:10px"><label>Groqモデル名</label><input id="groqModelName" value="qwen/qwen3.8-27b"></div>
+<div class="field" style="margin-top:10px"><label>Groqモデル名</label><input id="groqModelName" value="openai/gpt-oss-20b"></div>
 <p class="small muted">Groq API URL： https://api.groq.com/openai/v1/chat/completions</p>
 <div class="row" style="margin-top:8px"><button onclick="testGroq()">Groq接続テスト</button><span id="groqStatus" class="small muted"></span></div>
+<div class="panel" style="margin-top:12px;background:var(--panel2)">
+  <h3 style="margin:0 0 8px">Geminiトークン使用量</h3>
+  <div class="grid">
+    <div><span class="small muted">本日の使用量</span><p style="margin:4px 0"><b id="geminiTodayTokens">0</b> tokens</p></div>
+    <div><span class="small muted">累計使用量</span><p style="margin:4px 0"><b id="geminiTotalTokens">0</b> tokens</p></div>
+    <div><span class="small muted">本日のリクエスト</span><p style="margin:4px 0"><b id="geminiTodayRequests">0</b> 回</p></div>
+    <div><span class="small muted">直近の1回</span><p style="margin:4px 0"><b id="geminiLastTokens">未計測</b></p></div>
+  </div>
+  <p id="geminiUsageDetail" class="small muted">Gemini API応答のusageMetadataを記録します。</p>
+  <button type="button" onclick="resetGeminiUsage()">使用量カウンターをリセット</button>
+</div>
+<div class="panel" style="margin-top:12px;background:var(--panel2)">
+  <h3 style="margin:0 0 8px">Groqトークン使用量</h3>
+  <div class="grid">
+    <div><span class="small muted">本日の使用量</span><p style="margin:4px 0"><b id="groqTodayTokens">0</b> tokens</p></div>
+    <div><span class="small muted">累計使用量</span><p style="margin:4px 0"><b id="groqTotalTokens">0</b> tokens</p></div>
+    <div><span class="small muted">本日のリクエスト</span><p style="margin:4px 0"><b id="groqTodayRequests">0</b> 回</p></div>
+    <div><span class="small muted">直近の1回</span><p style="margin:4px 0"><b id="groqLastTokens">未計測</b></p></div>
+  </div>
+  <p id="groqUsageDetail" class="small muted">GroqのAPI応答に含まれるusage情報を記録します。</p>
+  <button type="button" onclick="resetGroqUsage()">使用量カウンターをリセット</button>
+</div>
 <div class="row" style="margin-top:12px"><button class="primary" onclick="saveSettings()">設定を保存</button><span id="apiStatus" class="small muted"></span></div>
 <hr style="border-color:var(--line);margin:18px 0">
 <h3>セーブデータ</h3><div class="row"><button class="primary" onclick="saveGame()">現在の冒険を保存</button><button onclick="exportSave()">バックアップを書き出す</button><label class="btn"><input type="file" id="importFile" accept=".json,application/json" onchange="importSave(event)" style="display:none">バックアップを読み込む</label><button class="danger" onclick="resetGame()">データ初期化</button></div>
@@ -260,7 +282,7 @@ function showEncyclopediaPage(page){const pages=['people','monsters','equipment'
 function renderEncyclopediaPage(page){if(page==='diary'&&$('encyDiary'))$('encyDiary').innerHTML=(game.diary||[]).slice().reverse().map(x=>escapeHtml(x)).join('<br>')||'冒険開始後に記録されます。';if(page==='equipment'&&$('equipmentBook')){normalizeEquipment();const entries=equipmentSlotDefs.map(d=>[d.label,game.equipment.slots[d.key]]).filter(x=>x[1]);$('equipmentBook').innerHTML=entries.length?entries.map(([label,value])=>`<div class="stat"><span>${label}</span><b>${escapeHtml(value)}</b></div>`).join(''):'装備情報はまだ登録されていません。';}if(page==='people'&&$('npcBook')){$('npcBook').innerHTML=(game.npcs||[]).length?(game.npcs||[]).map(n=>`<div class="panel"><b>${escapeHtml(n.name||'名前不明')}</b><p class="small muted">${escapeHtml(n.description||n.relationship||'記録された詳細はありません。')}</p></div>`).join(''):'まだ登録された人物はいません。';}if(page==='monsters'&&$('monsterBook')){$('monsterBook').innerHTML=(game.monsters||[]).length?(game.monsters||[]).map(m=>`<div class="panel"><b>${escapeHtml(m.name||'名称不明')}</b><p class="small muted">${escapeHtml(m.description||m.notes||'記録された詳細はありません。')}</p></div>`).join(''):'まだ登録された魔物はいません。';}}
 
 
-function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='status')renderStatus();if(tab==='character')renderAllocation();if(tab==='equipment')renderEquipment();if(tab==='encyclopedia')showEncyclopediaPage(currentEncyclopediaPage);window.scrollTo({top:0,behavior:'smooth'});}
+function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='status')renderStatus();if(tab==='settings'){renderGroqUsage();renderGeminiUsage();}if(tab==='character')renderAllocation();if(tab==='equipment')renderEquipment();if(tab==='encyclopedia')showEncyclopediaPage(currentEncyclopediaPage);window.scrollTo({top:0,behavior:'smooth'});}
 function charFromForm(){game.character={name:$('cName').value||'旅人',gender:$('cGender').value,age:Math.max(1,+$('cAge').value||18),race:$('cRace').value,job:$('cJob').value,background:$('cBackground').value, fame:$('cFame').value,money:+$('cMoney').value||0,appearance:$('cAppearance').value,personality:$('cPersonality').value,memory:$('cMemory').value};}
 function saveCharacter(){charFromForm();game.money=game.character.money;saveGame();alert('主人公設定を保存しました。');}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -355,10 +377,72 @@ function renderStory(){$('storyText').textContent=game.story||'まだ物語は�
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function buildPrompt(action){return `あなたは日本語の異世界ファンタジーRPGのゲームマスターです。ゲームデータと整合性を守り、プレイヤーの重大な決断を代行しないでください。\n主人公:${JSON.stringify(game.character)}\n能力値:${JSON.stringify(game.stats)} レベル:${game.level} HP:${game.hp}/${game.maxHp} MP:${game.mp}/${game.maxMp} 所持金:${game.money}\n現在地:${game.place} 日数:${game.day} 時間:${game.time}\nこれまでの物語:${game.story}\nプレイヤーの今回の選択:${action||'冒険の導入を開始'}\n出力はJSONのみ。形式:{\"story\":\"日本語本文\",\"choices\":[\"選択肢1\",\"選択肢2\",\"選択肢3\",\"選択肢4\"],\"place\":\"場所名\",\"time\":\"朝/昼/夕/夜/深夜\",\"day\":1,\"summary\":\"短い記録\"}\nstoryは日本語で約500文字（450～550文字を目安）。choicesは必ず4つ。既存設定と矛盾させず、主人公の行動や感情を勝手に決めない。存在しないアイテム・通貨・能力変化を勝手に付与しない。重大なゲーム状態の変更はsummaryで提案するだけにし、数値を直接変更しない。`;}
 function parseAIJson(raw){let text=String(raw||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return JSON.parse(text);}catch(e){let a=text.indexOf('{'),b=text.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(text.slice(a,b+1));throw new Error('AIの返答をJSONとして読み取れませんでした。');}}
-async function callGemini(prompt){let key=localStorage.getItem('isekai_api_key');let model=localStorage.getItem('isekai_model')||'gemini-2.5-flash';if(!key)throw new Error('Gemini APIキーが未設定です。');let url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.85,responseMimeType:'application/json'}})});let data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||`Gemini HTTP ${res.status}`);let raw=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';return parseAIJson(raw);}
-async function callGroq(prompt,maxTokens=900){let key=localStorage.getItem('isekai_groq_api_key');let model=localStorage.getItem('isekai_groq_model')||'qwen/qwen3.8-27b';if(!key)throw new Error('Groq APIキーが未設定です。');const url='https://api.groq.com/openai/v1/chat/completions';let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},body:JSON.stringify({model,messages:[{role:'system',content:'あなたは日本語の異世界ファンタジーRPGのゲームマスターです。必ず有効なJSONのみで返答してください。JSON以外の文章やMarkdownコードフェンスは出力しないでください。指定されたJSON形式を厳守してください。'},{role:'user',content:prompt}],temperature:.85,max_completion_tokens:maxTokens,response_format:{type:'json_object'}})});let data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||`Groq HTTP ${res.status}`);let raw=data.choices?.[0]?.message?.content||'';return parseAIJson(raw);}
+const GEMINI_USAGE_KEY='isekai_gemini_usage_v1';
+function readGeminiUsage(){
+  try{return JSON.parse(localStorage.getItem(GEMINI_USAGE_KEY)||'{}');}
+  catch(e){return {};}
+}
+function renderGeminiUsage(){
+  const u=readGeminiUsage(),today=new Date().toLocaleDateString('sv-SE');
+  const day=u.days?.[today]||{tokens:0,requests:0};
+  if($('geminiTodayTokens'))$('geminiTodayTokens').textContent=(day.tokens||0).toLocaleString();
+  if($('geminiTotalTokens'))$('geminiTotalTokens').textContent=(u.totalTokens||0).toLocaleString();
+  if($('geminiTodayRequests'))$('geminiTodayRequests').textContent=(day.requests||0).toLocaleString();
+  if($('geminiLastTokens'))$('geminiLastTokens').textContent=u.last?`${u.last.total.toLocaleString()} tokens`:'未計測';
+  if($('geminiUsageDetail'))$('geminiUsageDetail').textContent=u.last?`直近：入力 ${u.last.prompt.toLocaleString()} / 出力 ${u.last.completion.toLocaleString()} tokens・思考 ${u.last.thoughts.toLocaleString()} tokens・モデル ${u.last.model}`:'APIを実行すると使用量が表示されます。';
+}
+function recordGeminiUsage(meta,model){
+  if(!meta)return;
+  const prompt=Number(meta.promptTokenCount)||0;
+  const completion=Number(meta.candidatesTokenCount)||0;
+  const thoughts=Number(meta.thoughtsTokenCount)||0;
+  const total=Number(meta.totalTokenCount)||prompt+completion+thoughts;
+  const u=readGeminiUsage(),today=new Date().toLocaleDateString('sv-SE');
+  u.days=u.days||{};u.days[today]=u.days[today]||{tokens:0,requests:0};
+  u.days[today].tokens+=total;u.days[today].requests++;
+  u.totalTokens=(u.totalTokens||0)+total;u.totalRequests=(u.totalRequests||0)+1;
+  u.last={prompt,completion,thoughts,total,model,at:new Date().toISOString()};
+  Object.keys(u.days).sort().slice(0,-90).forEach(k=>delete u.days[k]);
+  localStorage.setItem(GEMINI_USAGE_KEY,JSON.stringify(u));renderGeminiUsage();
+}
+function resetGeminiUsage(){
+  if(!confirm('Geminiの使用量カウンターをリセットしますか？'))return;
+  localStorage.removeItem(GEMINI_USAGE_KEY);renderGeminiUsage();
+}
+async function callGemini(prompt){let key=localStorage.getItem('isekai_api_key');let model=localStorage.getItem('isekai_model')||'gemini-2.5-flash';if(!key)throw new Error('Gemini APIキーが未設定です。');let url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.85,responseMimeType:'application/json'}})});let data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||`Gemini HTTP ${res.status}`);recordGeminiUsage(data.usageMetadata,model);let raw=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';return parseAIJson(raw);}
+const GROQ_USAGE_KEY='isekai_groq_usage_v1';
+function readGroqUsage(){
+  try{return JSON.parse(localStorage.getItem(GROQ_USAGE_KEY)||'{}');}
+  catch(e){return {};}
+}
+function renderGroqUsage(){
+  const u=readGroqUsage(),today=new Date().toLocaleDateString('sv-SE');
+  const day=u.days?.[today]||{tokens:0,requests:0};
+  if($('groqTodayTokens'))$('groqTodayTokens').textContent=(day.tokens||0).toLocaleString();
+  if($('groqTotalTokens'))$('groqTotalTokens').textContent=(u.totalTokens||0).toLocaleString();
+  if($('groqTodayRequests'))$('groqTodayRequests').textContent=(day.requests||0).toLocaleString();
+  if($('groqLastTokens'))$('groqLastTokens').textContent=u.last?`${u.last.total.toLocaleString()} tokens`:'未計測';
+  if($('groqUsageDetail'))$('groqUsageDetail').textContent=u.last?`直近：入力 ${u.last.prompt.toLocaleString()} / 出力 ${u.last.completion.toLocaleString()} tokens・モデル ${u.last.model}`:'APIを実行すると使用量が表示されます。';
+}
+function recordGroqUsage(usage,model){
+  if(!usage)return;
+  const prompt=Number(usage.prompt_tokens)||0,completion=Number(usage.completion_tokens)||0,total=Number(usage.total_tokens)||prompt+completion;
+  const u=readGroqUsage(),today=new Date().toLocaleDateString('sv-SE');
+  u.days=u.days||{};u.days[today]=u.days[today]||{tokens:0,requests:0};
+  u.days[today].tokens+=total;u.days[today].requests++;
+  u.totalTokens=(u.totalTokens||0)+total;u.totalRequests=(u.totalRequests||0)+1;
+  u.last={prompt,completion,total,model,at:new Date().toISOString()};
+  // Keep daily history for 90 days to prevent unbounded local storage growth.
+  Object.keys(u.days).sort().slice(0,-90).forEach(k=>delete u.days[k]);
+  localStorage.setItem(GROQ_USAGE_KEY,JSON.stringify(u));renderGroqUsage();
+}
+function resetGroqUsage(){
+  if(!confirm('Groqの使用量カウンターをリセットしますか？'))return;
+  localStorage.removeItem(GROQ_USAGE_KEY);renderGroqUsage();
+}
+async function callGroq(prompt,maxTokens=900){let key=localStorage.getItem('isekai_groq_api_key');let model=localStorage.getItem('isekai_groq_model')||'openai/gpt-oss-20b';if(!key)throw new Error('Groq APIキーが未設定です。');const url='https://api.groq.com/openai/v1/chat/completions';let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},body:JSON.stringify({model,messages:[{role:'system',content:'あなたは日本語の異世界ファンタジーRPGのゲームマスターです。必ず有効なJSONのみで返答してください。JSON以外の文章やMarkdownコードフェンスは出力しないでください。指定されたJSON形式を厳守してください。'} ,{role:'user',content:prompt}],temperature:.85,max_completion_tokens:maxTokens,...(model==='openai/gpt-oss-20b'?{reasoning_effort:'low'}:{}),response_format:{type:'json_object'}})});let data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||`Groq HTTP ${res.status}`);recordGroqUsage(data.usage,model);let raw=data.choices?.[0]?.message?.content||'';return parseAIJson(raw);}
 async function callAIWithFallback(prompt){let order=(localStorage.getItem('isekai_api_order')||'gemini,groq').split(',');let errors=[];for(const provider of order){try{if(provider==='gemini'&&localStorage.getItem('isekai_api_key'))return await callGemini(prompt);if(provider==='groq'&&localStorage.getItem('isekai_groq_api_key'))return await callGroq(prompt);}catch(e){errors.push(`${provider==='gemini'?'Gemini':'Groq'}: ${e.message}`);}}if(!localStorage.getItem('isekai_api_key')&&!localStorage.getItem('isekai_groq_api_key'))throw new Error('GeminiまたはGroqのAPIキーを設定してください。');throw new Error(errors.join(' / ')||'設定されたAPIで生成できませんでした。');}
-async function generateStory(){if(!game.started)return;if(!localStorage.getItem('isekai_api_key')&&!localStorage.getItem('isekai_groq_api_key')){showTab('settings');alert('先にGeminiまたはGroqのAPIキーを設定してください。');return;}let action=selectedChoice;let btn=$('nextBtn');btn.disabled=true;btn.textContent='物語を生成中…';try{let result=await callAIWithFallback(buildPrompt(action));if(!result.story||!Array.isArray(result.choices)||result.choices.length!==4)throw new Error('AIの出力形式が正しくありません。もう一度お試しください。');let len=[...result.story].length;if(len<800||len>1000){let fix=await callAIWithFallback(`次の物語本文を内容を保って日本語450～550文字程度（目標約500文字）に整え、選択肢4つを維持してJSONで返してください。本文:${result.story}\n選択肢:${JSON.stringify(result.choices)}\n形式:{\"story\":\"...\",\"choices\":[\"...\",\"...\",\"...\",\"...\"]}`);if(fix.story)result.story=fix.story;if(fix.choices?.length===4)result.choices=fix.choices;}
+async function generateStory(){if(!game.started)return;if(!localStorage.getItem('isekai_api_key')&&!localStorage.getItem('isekai_groq_api_key')){showTab('settings');alert('先にGeminiまたはGroqのAPIキーを設定してください。');return;}let action=selectedChoice;let btn=$('nextBtn');btn.disabled=true;btn.textContent='物語を生成中…';try{let result=await callAIWithFallback(buildPrompt(action));if(!result.story||!Array.isArray(result.choices)||result.choices.length!==4)throw new Error('AIの出力形式が正しくありません。もう一度お試しください。');let len=[...result.story].length;if(len<450||len>550){let fix=await callAIWithFallback(`次の物語本文を内容を保って日本語450～550文字程度（目標約500文字）に整え、選択肢4つを維持してJSONで返してください。本文:${result.story}\n選択肢:${JSON.stringify(result.choices)}\n形式:{\"story\":\"...\",\"choices\":[\"...\",\"...\",\"...\",\"...\"]}`);if(fix.story)result.story=fix.story;if(fix.choices?.length===4)result.choices=fix.choices;}
 game.story=result.story;game.choices=result.choices;game.place=result.place||game.place;game.time=result.time||game.time;game.day=Number(result.day)||game.day;game.history.push({action:action||'序章',summary:result.summary||'',story:result.story});game.diary.push(`第${game.day}日：${result.summary||action||'物語が進行した'}`);selectedChoice=null;$('storyMeta').textContent=`本文 ${[...game.story].length} 文字 · 選択肢4つ` ;renderStory();saveGame();}catch(e){alert('物語の生成に失敗しました：'+e.message);}finally{btn.disabled=false;btn.textContent='物語を生成する';}}
 function normalizeStats(stats){let out={};for(const s of statNames){let n=Number(stats?.[s]);out[s]=Number.isFinite(n)?Math.min(999,Math.max(10,Math.floor(n))):10;}return out;}
 function allocationRows(containerId,mode){const root=$(containerId);if(!root)return;const stats=mode==='status'?(pendingStats||game.stats):game.stats;const points=mode==='status'?(pendingStatPoints??game.statPoints):game.statPoints;root.innerHTML=statNames.map((s)=>`<div class="stat"><span>${s} ${statLabels[statNames.indexOf(s)]}</span><span class="row" style="gap:5px"><button type="button" data-stat-action="change" data-stat="${s}" data-delta="-1" data-mode="${mode}" aria-label="${s}を1下げる" ${stats[s]<=10?'disabled':''}>－</button><b style="min-width:28px;text-align:center">${stats[s]}</b><button type="button" data-stat-action="change" data-stat="${s}" data-delta="1" data-mode="${mode}" aria-label="${s}を1上げる" ${points<=0||stats[s]>=999?'disabled':''}>＋</button></span></div>`).join('');}
@@ -389,7 +473,7 @@ function randomizeStatAllocation(){if(game.started){alert('ランダム初期配
 function resetStatAllocation(){if(game.started){alert('冒険開始後は初期能力値への一括リセットはできません。各能力値の－ボタンでポイントを戻してください。');return;}let spent=statNames.reduce((n,s)=>n+Math.max(0,(game.stats?.[s]||10)-10),0);game.stats={STR:10,VIT:10,AGI:10,DEX:10,INT:10,WIS:10,LUK:10,CHA:10};game.statPoints+=spent;let oldHp=game.maxHp,oldMp=game.maxMp;updateDerivedResources(oldHp,oldMp);renderStatus();renderAllocation();saveGame();}
 function renderStatus(){let c=game.character;$('statusName').textContent=c.name;$('statusRace').textContent=c.race;$('statusJob').textContent=c.job;$('level').textContent=game.level;$('exp').textContent=game.exp;$('hp').textContent=`${game.hp} / ${game.maxHp}`;$('mp').textContent=`${game.mp} / ${game.maxMp}`;$('money').textContent=game.money;$('hpBar').style.width=Math.max(0,game.hp/game.maxHp*100)+'%';$('mpBar').style.width=Math.max(0,game.mp/game.maxMp*100)+'%';$('stats').innerHTML=statNames.map((s,i)=>`<div class="stat"><span>${s} ${statLabels[i]}</span><b>${game.stats[s]}</b></div>`).join('');renderAllocation();$('inventoryList').innerHTML=game.inventory.map(x=>`${escapeHtml(x.name)} × ${x.qty}`).join('<br>')||'なし';normalizeEquipment();$('equipmentList').innerHTML=equipmentSlotDefs.map(d=>`${d.label}：${escapeHtml(game.equipment.slots[d.key]||'未装備')}`).join('<br>');$('diary').innerHTML=game.diary.slice(-30).map(escapeHtml).join('<br>')||'記録なし';}
 function levelUpDemo(){game.level++;game.exp=0;game.statPoints=(Number(game.statPoints)||0)+10;game.hp=game.maxHp;game.mp=game.maxMp;alert('レベルアップ！能力値振り分けポイントを10獲得しました。ステータス画面で自由に振り分けられます。');renderStatus();saveGame();}
-function saveSettings(){localStorage.setItem('isekai_api_key',$('apiKey').value.trim());localStorage.setItem('isekai_model',$('modelName').value.trim()||'gemini-2.5-flash');localStorage.setItem('isekai_groq_api_key',$('groqApiKey').value.trim());localStorage.setItem('isekai_groq_model',$('groqModelName').value.trim()||'qwen/qwen3.8-27b');localStorage.setItem('isekai_api_order',$('apiOrder').value||'gemini,groq');$('apiStatus').textContent='設定を保存しました。';}
+function saveSettings(){localStorage.setItem('isekai_api_key',$('apiKey').value.trim());localStorage.setItem('isekai_model',$('modelName').value.trim()||'gemini-2.5-flash');localStorage.setItem('isekai_groq_api_key',$('groqApiKey').value.trim());localStorage.setItem('isekai_groq_model',$('groqModelName').value.trim()||'openai/gpt-oss-20b');localStorage.setItem('isekai_api_order',$('apiOrder').value||'gemini,groq');$('apiStatus').textContent='設定を保存しました。';}
 async function testGemini(){saveSettings();$('geminiStatus').textContent='接続確認中…';try{await callGemini('次の内容をJSONのみで返してください：{"status":"接続成功"}');$('geminiStatus').textContent='接続成功';}catch(e){$('geminiStatus').textContent='接続失敗：'+e.message;}}
 async function testGroq(){saveSettings();$('groqStatus').textContent='接続確認中…';try{await callGroq('次の内容をJSONのみで返してください：{"status":"接続成功"}',128);$('groqStatus').textContent='接続成功';}catch(e){$('groqStatus').textContent='接続失敗：'+e.message;}}
 function saveGame(){charFromFormIfExists();let slot=$('slot')?.value||'1';localStorage.setItem('isekai_save_'+slot,JSON.stringify(game));$('saveState').textContent='保存済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});}
@@ -404,6 +488,6 @@ function filterManual(){let q=$('manualSearch').value.toLowerCase();document.que
 window.changeStat=changeStat;
 window.confirmStatAllocation=confirmStatAllocation;
 window.addEventListener('beforeunload',()=>{if(game.started)localStorage.setItem('isekai_autosave',JSON.stringify(game));});
-(function init(){let auto=localStorage.getItem('isekai_autosave');if(auto){try{game=JSON.parse(auto);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();$('nextBtn').disabled=!game.started;$('saveState').textContent='自動保存データあり';}catch(e){}}$('apiKey').value=localStorage.getItem('isekai_api_key')||'';$('modelName').value=localStorage.getItem('isekai_model')||'gemini-2.5-flash';$('groqApiKey').value=localStorage.getItem('isekai_groq_api_key')||'';$('groqModelName').value=localStorage.getItem('isekai_groq_model')||'qwen/qwen3.8-27b';$('apiOrder').value=localStorage.getItem('isekai_api_order')||'gemini,groq';if(game.started)renderStory();})();
+(function init(){let auto=localStorage.getItem('isekai_autosave');if(auto){try{game=JSON.parse(auto);game.stats=normalizeStats(game.stats);normalizeEquipment();if(game.statPoints==null)game.statPoints=game.started?0:40;fillCharacter();renderStory();renderStatus();$('nextBtn').disabled=!game.started;$('saveState').textContent='自動保存データあり';}catch(e){}}$('apiKey').value=localStorage.getItem('isekai_api_key')||'';$('modelName').value=localStorage.getItem('isekai_model')||'gemini-2.5-flash';$('groqApiKey').value=localStorage.getItem('isekai_groq_api_key')||'';const savedGroqModel=localStorage.getItem('isekai_groq_model');$('groqModelName').value=(!savedGroqModel||savedGroqModel==='qwen/qwen3.8-27b')?'openai/gpt-oss-20b':savedGroqModel;$('apiOrder').value=localStorage.getItem('isekai_api_order')||'gemini,groq';if(game.started)renderStory();renderGroqUsage();renderGeminiUsage();})();
 </script>
 </body></html>
